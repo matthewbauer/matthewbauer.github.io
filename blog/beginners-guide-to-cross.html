@@ -5,25 +5,26 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Beginner’s guide to cross compilation in Nixpkgs</title>
+<meta property="og:title" content="Beginner’s guide to cross compilation in Nixpkgs">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/beginners-guide-to-cross.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">24 Jul 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/beginners-guide-to-cross.html">Beginner’s guide to cross compilation in Nixpkgs</a></h1>
-
-<div id="outline-container-orgee26d59" class="outline-2">
-<h2 id="orgee26d59"><span class="section-number-2">1</span> What is cross compilation?</h2>
+<div class="post-date">25 Jul 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/beginners-guide-to-cross.html">Beginner’s guide to cross compilation in Nixpkgs</a></h1>
+<div id="outline-container-org120721b" class="outline-2">
+<h2 id="org120721b"><span class="section-number-2">1.</span> What is cross compilation?</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 First, compilation refers to converting human-readable source code
 into computer-readable object code. Usually the computer you are
 building the code <i>for</i> is the same as the computer you are running
-<i>on</i><sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup>. In cross compilation, however, that is not the case. We can
+<i>on</i><sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. In cross compilation, however, that is not the case. We can
 build code for any computer that our compiler supports!
 </p>
 
@@ -37,9 +38,8 @@ themselves.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org168a71e" class="outline-2">
-<h2 id="org168a71e"><span class="section-number-2">2</span> Unstable channel</h2>
+<div id="outline-container-org406b742" class="outline-2">
+<h2 id="org406b742"><span class="section-number-2">2.</span> Unstable channel</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 If you do not have Nix installed, you can install it available at
@@ -59,8 +59,8 @@ the hello program,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix build -f channel:nixos-unstable hello
-</pre>
+<pre class="src src-sh"><code>nix build -f channel:nixos-unstable hello
+</code></pre>
 </div>
 
 <p>
@@ -70,9 +70,8 @@ channel.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org446f75e" class="outline-2">
-<h2 id="org446f75e"><span class="section-number-2">3</span> Building things</h2>
+<div id="outline-container-org45bcbdb" class="outline-2">
+<h2 id="org45bcbdb"><span class="section-number-2">3.</span> Building things</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 One of the important principles of cross compilation in Nixpkgs is
@@ -84,7 +83,7 @@ dependencies correctly, Nix/Nixpkgs can figure out how to build it.
 
 <p>
 So now it’s time to show what we can do with Nixpkgs cross compilation
-framework<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>. I’ve compiled a short list of cross package sets
+framework<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>. I’ve compiled a short list of cross package sets
 along with their corresponding attribute names.
 </p>
 
@@ -102,8 +101,8 @@ wanted to build Emacs for your native computer you can just run,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable pkgs.emacs
-</pre>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable pkgs.emacs
+</code></pre>
 </div>
 
 <p>
@@ -112,8 +111,8 @@ just run,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable pkgsCross.raspberryPi.emacs
-</pre>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable pkgsCross.raspberryPi.emacs
+</code></pre>
 </div>
 
 <p>
@@ -137,10 +136,10 @@ Windows
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable pkgsCross.mingw32.hello
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable pkgsCross.mingw32.hello
 $ nix run -f channel:nixos-unstable wine -c ./result/bin/hello.exe
 Hello, world!
-</pre>
+</code></pre>
 </div></li>
 
 <li><p>
@@ -148,19 +147,19 @@ Android
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
       pkgsCross.aarch64-android-prebuilt.curl
-</pre>
+</code></pre>
 </div></li>
 
 <li><p>
-iPhone<sup><a id="fnr.3" class="footref" href="#fn.3">3</a></sup>
+iPhone<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup>
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
       pkgsCross.iphone64.haskell.packages.jq
-</pre>
+</code></pre>
 </div></li>
 </ol>
 
@@ -171,20 +170,20 @@ command line with,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
       --arg crossSystem <span class="org-string">'{ config = "&lt;arch&gt;-&lt;vendor&gt;-&lt;kernel&gt;-&lt;environment&gt;"; }'</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
 For instance you may want to cross-compile Firefox for ARM64 Linux.
-This is as easy as<sup><a id="fnr.4" class="footref" href="#fn.4">4</a></sup>:
+This is as easy as<sup><a id="fnr.4" class="footref" href="#fn.4" role="doc-backlink">4</a></sup>:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>$ nix build -f channel:nixos-unstable <span class="org-sh-escaped-newline">\</span>
       --arg crossSystem <span class="org-string">'{ config = "arm64-unknown-linux-gnu"; }'</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -192,7 +191,7 @@ You can be much more specific with what you want through crossSystem.
 Many more combinations are possible, but they all revolve around that
 four-part string config listed. It corresponds to
 <code>&lt;arch&gt;-&lt;vendor&gt;-&lt;kernel&gt;-&lt;environment&gt;</code> and is commonly called the
-LLVM triple<sup><a id="fnr.5" class="footref" href="#fn.5">5</a></sup>. The LLVM triple has become the standard way to
+LLVM triple<sup><a id="fnr.5" class="footref" href="#fn.5" role="doc-backlink">5</a></sup>. The LLVM triple has become the standard way to
 specify systems across many free software toolchains including GCC,
 Binutils, Clang, libffi, etc. There is more information that can be
 specified in <code>crossSystem</code> &amp; <code>localSystem</code> within Nixpkgs but this is
@@ -201,16 +200,15 @@ toolchain being used.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgde62ca7" class="outline-2">
-<h2 id="orgde62ca7"><span class="section-number-2">4</span> When things break</h2>
+<div id="outline-container-org2fefc16" class="outline-2">
+<h2 id="org2fefc16"><span class="section-number-2">4.</span> When things break</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 While the fundamentals of cross compiling in Nixpkgs are very good,
 individual packages will sometimes be broken. This is sometime because
 the package definition in Nixpkgs is incorrect. There are some common
 mistakes that occur that I want to cover here. First, the difference
-between ‘build-time’ vs ‘runtime’ dependencies<sup><a id="fnr.6" class="footref" href="#fn.6">6</a></sup>. 
+between ‘build-time’ vs ‘runtime’ dependencies<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup>. 
 </p>
 
 <ul class="org-ul">
@@ -227,7 +225,7 @@ In Nixpkgs, build-time dependencies should be put in
 compilation but it is crucial for correct cross-compilation. There are
 proposals to Nixpkgs to enforce the use of <code>buildInputs</code> as
 <code>nativeBuildInputs</code> even on native builds but this is yet to be agreed
-on<sup><a id="fnr.7" class="footref" href="#fn.7">7</a></sup>.
+on<sup><a id="fnr.7" class="footref" href="#fn.7" role="doc-backlink">7</a></sup>.
 </p>
 
 <p>
@@ -259,7 +257,7 @@ more code is tested.
 <p>
 Sometimes packages are just not written in a cross-friendly way. This
 will usually happen just because the software author has not thought
-of how to handle cross compilation<sup><a id="fnr.8" class="footref" href="#fn.8">8</a></sup>. We want to work with
+of how to handle cross compilation<sup><a id="fnr.8" class="footref" href="#fn.8" role="doc-backlink">8</a></sup>. We want to work with
 software authors to make this process easier &amp; contribute to the
 portability of free software. This takes time but we are definitely
 making progress. Contributions are always encouraged to <a href="https://github.com/nixos/nixpkgs/">the Nixpkgs
@@ -267,9 +265,8 @@ repo</a>.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgb9b26ff" class="outline-2">
-<h2 id="orgb9b26ff"><span class="section-number-2">5</span> Further reading</h2>
+<div id="outline-container-org235743c" class="outline-2">
+<h2 id="org235743c"><span class="section-number-2">5.</span> Further reading</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The concepts introduced here are also available in the Nixpkgs manual.
@@ -295,42 +292,42 @@ will help clarify some of the naming conventions in Nixpkgs:
 <h2 class="footnotes">Footnotes: </h2>
 <div id="text-footnotes">
 
-<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1">1</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 This is referred to as <i>native</i> compilation.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2">2</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 All examples are provided by the file <a href="https://github.com/NixOS/nixpkgs/blob/master/lib/systems/examples.nix">lib/systems/examples.nix</a>
 in Nixpkgs.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3">3</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Cross-compilation to iPhone, unfortunately, requires that you
 download the unfree XCode environment. This is a consequence of
 Apple’s choices regarding what toolchains they allow.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4">4</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4" role="doc-backlink">4</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 In fact, each of these correspond to a value for crossSystem
 listed in <a href="https://github.com/NixOS/nixpkgs/blob/master/lib/systems/examples.nix">lib/systems/examples.nix</a>.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5">5</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5" role="doc-backlink">5</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Of course there are 4 of them, so LLVM quadruple seems like a
 better name.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6">6</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6" role="doc-backlink">6</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Like a few other parts of this article, this is somewhat of a
 simplification. There are many other types of dependencies but they
 all revolve around the build-time vs runtime distinction.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7">7</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7" role="doc-backlink">7</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 See <code>strictDeps</code> in <a href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh">pkgs/stdenv/generic/setup.sh</a>.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8">8</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8" role="doc-backlink">8</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Or even worse, they have thought about cross-compilation, but
 embraced many anti-patterns that break with Nixpkgs’ cross-compilation
 framework.
@@ -338,7 +335,7 @@ framework.
 
 
 </div>
-</div></div>
+</div><div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

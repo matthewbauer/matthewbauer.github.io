@@ -5,19 +5,20 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>All the versions with Nix</title>
+<meta property="og:title" content="All the versions with Nix">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/all-the-versions.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">20 Aug 2019</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/all-the-versions.html">All the versions with Nix</a></h1>
-
-<div id="outline-container-org1b25d39" class="outline-2">
-<h2 id="org1b25d39"><span class="section-number-2">1</span> Background</h2>
+<div class="post-date">21 Aug 2019</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/all-the-versions.html">All the versions with Nix</a></h1>
+<div id="outline-container-org1830617" class="outline-2">
+<h2 id="org1830617"><span class="section-number-2">1.</span> Background</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In <a href="channel-changing.html">Channel Changing with Nix</a>, I described how to move between channels
@@ -36,9 +37,8 @@ it will come with a Nix snippet that you can try out yourself.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org552d1af" class="outline-2">
-<h2 id="org552d1af"><span class="section-number-2">2</span> Code</h2>
+<div id="outline-container-org6fb541f" class="outline-2">
+<h2 id="org6fb541f"><span class="section-number-2">2.</span> Code</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 So, what follows is some code that I wrote up that lets you find
@@ -47,7 +47,7 @@ at <a href="https://matthewbauer.us/generate-versions.nix">https://matthewbauer.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix">{ channels ? [ <span class="org-string">"19.03"</span> <span class="org-string">"18.09"</span> <span class="org-string">"18.03"</span> <span class="org-string">"17.09"</span> <span class="org-string">"17.03"</span>
+<pre class="src src-nix"><code>{ channels ? [ <span class="org-string">"19.03"</span> <span class="org-string">"18.09"</span> <span class="org-string">"18.03"</span> <span class="org-string">"17.09"</span> <span class="org-string">"17.03"</span>
                <span class="org-string">"16.09"</span> <span class="org-string">"16.03"</span> <span class="org-string">"15.09"</span> <span class="org-string">"14.12"</span> <span class="org-string">"14.04"</span> <span class="org-string">"13.10"</span> ]
 , attrs ? builtins.attrNames (<span class="org-nix-builtin">import</span> <span class="org-nix-constant">&lt;nixpkgs&gt;</span> {})
 , system ? builtins.currentSystem
@@ -61,7 +61,7 @@ at <a href="https://matthewbauer.us/generate-versions.nix">https://matthewbauer.
     <span class="org-nix-attribute">pkgs</span> = getSet channel;
     <span class="org-nix-attribute">pkg</span> = pkgs.${name};
     <span class="org-nix-attribute">version</span> = (builtins.parseDrvName pkg.name).version;
-  <span class="org-nix-keyword">in</span> if builtins.hasAttr name pkgs &amp;&amp; pkg ? name <span class="org-nix-keyword">then</span> {
+  <span class="org-nix-keyword">in</span> <span class="org-nix-keyword">if</span> builtins.hasAttr name pkgs &amp;&amp; pkg ? name <span class="org-nix-keyword">then</span> {
     <span class="org-nix-attribute">name</span> = version;
     <span class="org-nix-attribute">value</span> = pkg;
   } <span class="org-nix-keyword">else</span> <span class="org-nix-builtin">null</span>;
@@ -72,7 +72,7 @@ at <a href="https://matthewbauer.us/generate-versions.nix">https://matthewbauer.
     (builtins.filter (x: x != <span class="org-nix-builtin">null</span>)
       (<span class="org-nix-builtin">map</span> (getPkg name) channels));
 }) attrs)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -91,9 +91,8 @@ requires no special library function.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org63da916" class="outline-2">
-<h2 id="org63da916"><span class="section-number-2">3</span> Usage</h2>
+<div id="outline-container-org7a5e87c" class="outline-2">
+<h2 id="org7a5e87c"><span class="section-number-2">3.</span> Usage</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Working with this Nix expression is extremely interesting, and I’ve
@@ -101,9 +100,8 @@ included some examples of how to work with it. They should all be
 usable on a Linux machine (or maybe macOS) with <a href="https://nixos.org/nix/">Nix installed</a>.
 </p>
 </div>
-
-<div id="outline-container-orgbce11f0" class="outline-3">
-<h3 id="orgbce11f0"><span class="section-number-3">3.1</span> Query package versions</h3>
+<div id="outline-container-org32de341" class="outline-3">
+<h3 id="org32de341"><span class="section-number-3">3.1.</span> Query package versions</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 You can query what package versions are available through Nix’s
@@ -111,9 +109,9 @@ You can query what package versions are available through Nix’s
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs)"</span>
+<pre class="src src-shell"><code>$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs)"</span>
 [ <span class="org-string">"24.3"</span> <span class="org-string">"24.4"</span> <span class="org-string">"24.5"</span> <span class="org-string">"25.3"</span> <span class="org-string">"26.1"</span> ]
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -127,9 +125,8 @@ releases.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org01b41f4" class="outline-3">
-<h3 id="org01b41f4"><span class="section-number-3">3.2</span> Running an old version</h3>
+<div id="outline-container-org40b4f55" class="outline-3">
+<h3 id="org40b4f55"><span class="section-number-3">3.2.</span> Running an old version</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 As shown above, there are 5 versions of Emacs available to us. We can
@@ -137,8 +134,8 @@ run Emacs 24.3 with a fairly short command:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell"><span class="org-whitespace-line">$ </span><span class="org-variable-name"><span class="org-whitespace-line">LC_ALL</span></span><span class="org-whitespace-line">=C nix run </span><span class="org-string"><span class="org-whitespace-line">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs.\"24.3\""</span></span><span class="org-whitespace-line"> -c emacs</span>
-</pre>
+<pre class="src src-shell"><code>$ <span class="org-variable-name">LC_ALL</span>=C nix run <span class="org-string">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs.\"24.3\""</span> -c emacs
+</code></pre>
 </div>
 
 <p>
@@ -158,14 +155,13 @@ very similar to the above:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$ nix run <span class="org-string">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs.\"25.3\""</span> -c emacs
-</pre>
+<pre class="src src-shell"><code>$ nix run <span class="org-string">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).emacs.\"25.3\""</span> -c emacs
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org619485c" class="outline-3">
-<h3 id="org619485c"><span class="section-number-3">3.3</span> Firefox</h3>
+<div id="outline-container-org4ca562f" class="outline-3">
+<h3 id="org4ca562f"><span class="section-number-3">3.3.</span> Firefox</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Another example using Firefox is pretty neat. The code is very similar
@@ -173,9 +169,9 @@ to Emacs:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).firefox)"</span>
+<pre class="src src-shell"><code>$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).firefox)"</span>
 [ <span class="org-string">"25.0.1"</span> <span class="org-string">"34.0.5"</span> <span class="org-string">"39.0.3"</span> <span class="org-string">"45.0"</span> <span class="org-string">"48.0.2"</span> <span class="org-string">"51.0.1"</span> <span class="org-string">"55.0.3"</span> <span class="org-string">"59.0.2"</span> <span class="org-string">"63.0.3"</span> <span class="org-string">"66.0.3"</span> <span class="org-string">"68.0.2"</span> ]
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -187,8 +183,8 @@ You can run Firefox 25.0.1 using this command:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell"><span class="org-whitespace-line">$ </span><span class="org-variable-name"><span class="org-whitespace-line">LC_ALL</span></span><span class="org-whitespace-line">=C nix run </span><span class="org-string"><span class="org-whitespace-line">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).firefox.\"25.0.1\""</span></span><span class="org-whitespace-line"> -c firefox</span>
-</pre>
+<pre class="src src-shell"><code>$ <span class="org-variable-name">LC_ALL</span>=C nix run <span class="org-string">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).firefox.\"25.0.1\""</span> -c firefox
+</code></pre>
 </div>
 
 <p>
@@ -196,18 +192,17 @@ Amazing how notably Firefox has changed since then!
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgc126eac" class="outline-3">
-<h3 id="orgc126eac"><span class="section-number-3">3.4</span> Blender</h3>
+<div id="outline-container-org521bc85" class="outline-3">
+<h3 id="org521bc85"><span class="section-number-3">3.4.</span> Blender</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Another example using Blender. The code is very similar to the two above:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell">$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).blender)"</span>
+<pre class="src src-shell"><code>$ nix eval <span class="org-string">"(builtins.attrNames (import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).blender)"</span>
 [ <span class="org-string">"2.67"</span> <span class="org-string">"2.70"</span> <span class="org-string">"2.72b"</span> <span class="org-string">"2.75a"</span> <span class="org-string">"2.77a"</span> <span class="org-string">"2.78c"</span> <span class="org-string">"2.79"</span> <span class="org-string">"2.79a"</span> <span class="org-string">"2.79b"</span> ]
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -215,15 +210,14 @@ You can run Blender 2.67 using this command:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-shell"><span class="org-whitespace-line">$ </span><span class="org-variable-name"><span class="org-whitespace-line">LC_ALL</span></span><span class="org-whitespace-line">=C nix run </span><span class="org-string"><span class="org-whitespace-line">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).blender.\"26.7\""</span></span><span class="org-whitespace-line"> -c blender</span>
-</pre>
+<pre class="src src-shell"><code>$ <span class="org-variable-name">LC_ALL</span>=C nix run <span class="org-string">"(import (builtins.fetchurl https://matthewbauer.us/generate-versions.nix) {}).blender.\"26.7\""</span> -c blender
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orge1a1ad2" class="outline-2">
-<h2 id="orge1a1ad2"><span class="section-number-2">4</span> Rationale</h2>
+<div id="outline-container-orge7885d3" class="outline-2">
+<h2 id="orge7885d3"><span class="section-number-2">4.</span> Rationale</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The reason that channels work better than commits is because every
@@ -249,9 +243,8 @@ quite ready for that yet.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org6a75fb6" class="outline-2">
-<h2 id="org6a75fb6"><span class="section-number-2">5</span> Conclusion</h2>
+<div id="outline-container-orge0fac85" class="outline-2">
+<h2 id="orge0fac85"><span class="section-number-2">5.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 This has hopefully shown how Nix’s functional dependency model makes
@@ -262,7 +255,7 @@ useful versions in the mean time.
 </p>
 </div>
 </div>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

@@ -5,16 +5,18 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Portable Packaging in Nix</title>
+<meta property="og:title" content="Portable Packaging in Nix">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/portable-packaging.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">27 Mar 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/portable-packaging.html">Portable Packaging in Nix</a></h1>
+<div class="post-date">28 Mar 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/portable-packaging.html">Portable Packaging in Nix</a></h1>
 <p>
 One of the goals of Nixpkgs is to ensure that packages are portable.
 This means that when a package builds on an Intel64 Linux machine
@@ -23,12 +25,12 @@ machines (in fact, any machine should work, provided a valid standard
 environment). Issues in various packages come up to make this
 difficult but we try to make things as consistent as possible. This is
 in sharp contrast to macOS-specific package managers like
-Homebrew<sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup> and almost all Linux package managers.
+Homebrew<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup> and almost all Linux package managers.
 </p>
 
 <p>
 Like most Linux distributions, NixOS uses GNU software for much of its
-userland. This tradition of GNU/Linux<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup> means that most Linux
+userland. This tradition of GNU/Linux<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup> means that most Linux
 software will only build with GNU tools.
 </p>
 
@@ -189,7 +191,7 @@ Nixpkgs.
 
 <p>
 The tools in the standard environment have a long history dating back
-to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#fn.3">3</a></sup>. While Nix 
+to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup>. While Nix 
 </p>
 
 <table>
@@ -215,7 +217,7 @@ to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#
 <th scope="col" class="org-left">BSDs</th>
 <th scope="col" class="org-left">Darwin (macOS)</th>
 <th scope="col" class="org-left">MinGW (Windows)</th>
-<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">&nbsp;</th>
 </tr>
 </thead>
 <tbody>
@@ -225,7 +227,7 @@ to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#
 <td class="org-left">Clang (LLVM)</td>
 <td class="org-left">Clang (LLVM)</td>
 <td class="org-left">Visual Studio</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -234,7 +236,7 @@ to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#
 <td class="org-left">libc ()</td>
 <td class="org-left">libSystem (Apple)</td>
 <td class="org-left">MSVCRT</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
@@ -243,7 +245,7 @@ to the original version of Unix (1975)<sup><a id="fnr.3" class="footref" href="#
 <td class="org-left">libstdc++</td>
 <td class="org-left">libc++</td>
 <td class="org-left">MSVCP</td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 </tbody>
 </table>
@@ -427,13 +429,12 @@ For instance, both Glibc and libSystem provides a number of built-in
 <p>
 This presents a challenge to 
 </p>
-
-<div id="outline-container-org5667731" class="outline-2">
-<h2 id="org5667731"><span class="section-number-2">1</span> FAQs</h2>
+<div id="outline-container-org46cc5cf" class="outline-2">
+<h2 id="org46cc5cf"><span class="section-number-2">1.</span> FAQs</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgd95be88" class="outline-3">
-<h3 id="orgd95be88"><span class="section-number-3">1.1</span> What to do when a package really does need GCC?</h3>
+<div id="outline-container-org6430e48" class="outline-3">
+<h3 id="org6430e48"><span class="section-number-3">1.1.</span> What to do when a package really does need GCC?</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Not all packages are portable. In these cases we have a way to
@@ -442,10 +443,10 @@ ensure that GCC is used as the compiler. For example, the tool
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">masscan</span> = callPackage <span class="org-nix-constant">../tools/security/masscan</span> {
+<pre class="src src-nix"><code><span class="org-nix-attribute">masscan</span> = callPackage <span class="org-nix-constant">../tools/security/masscan</span> {
   <span class="org-nix-attribute">stdenv</span> = gccStdenv;
 };
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -456,16 +457,15 @@ do the same.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">afl</span> = callPackage <span class="org-nix-constant">../tools/security/afl</span> {
+<pre class="src src-nix"><code><span class="org-nix-attribute">afl</span> = callPackage <span class="org-nix-constant">../tools/security/afl</span> {
   <span class="org-nix-attribute">stdenv</span> = clangStdenv;
 };
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org8eae209" class="outline-3">
-<h3 id="org8eae209"><span class="section-number-3">1.2</span> What to do when a package needs true util-linux</h3>
+<div id="outline-container-orgd231734" class="outline-3">
+<h3 id="orgd231734"><span class="section-number-3">1.2.</span> What to do when a package needs true util-linux</h3>
 <div class="outline-text-3" id="text-1-2">
 </div>
 </div>
@@ -474,23 +474,23 @@ do the same.
 <h2 class="footnotes">Footnotes: </h2>
 <div id="text-footnotes">
 
-<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1">1</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 LinuxBrew is available for Linux systems, but it is technically
 a fork of Homebrew.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2">2</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 While rms insists we always call it GNU/Linux, in Nixpkgs, at
 least in theory we can build a Linux 
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3">3</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 You will find a few notable additions 
 </p></div></div>
 
 
 </div>
-</div></div>
+</div><div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

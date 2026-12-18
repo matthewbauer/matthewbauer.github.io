@@ -7,6 +7,8 @@
       href="https://matthewbauer.us/blog/feed.xml"
       title="RSS feed for https://matthewbauer.us/blog/">
 <title>Matthew Bauer’s Blog</title>
+<meta property="og:title" content="Matthew Bauer’s Blog">
+<meta property="og:type" content="article" />
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
@@ -14,562 +16,91 @@
 <div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
 
-<div class="post-date">09 Jun 2024</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/own-your-utilities.html">Owning Your Home’s Utilities</a></h1>
+<div class="post-date">18 Dec 2026</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/2026.html">Optimism in 2026</a></h1>
 <p>
-Ideally, utilities, such as water, electricity and gas, should be
-owned by its customers and not for-profit corporations. That would
-mean any money left over at the end of the year are passed on as
-future savings to ratepayers. In reality, this is not the case, and
-most Americans have at least one utility with for-profit ownership.
+In many ways, it has become easy to be a pessimistic American in 2026.
+AI-risks appear very real. The planet is still warming. Inequality
+keeps rising. And, we are led by a president who is at best
+indifferent to these problems, and at worst is actively cheering them
+on.
 </p>
 
 <p>
-What’s interesting, however, is that these privately owned utilities
-are often publicly traded. So the everyday investor, with enough
-money, can actually purchase a chunk of their utilities and simulate
-the kind of customer ownership that publicly owned utilities have. The
-question is, what’s the right allocation? I’ve been thinking about
-this recently, and believe I have a full answer.
+But, I’ve also been thinking about how once something gets better, we
+so quickly forget about it. Some of the things that were so concerning
+when I was growing up are no longer a big deal. So, using 2006 as a
+reference point, here are some reasons to be optimistic:
 </p>
 
-<p>
-You want to buy just enough shares of the utility company so that the
-profit the company makes off of your usage equals the profit you make
-from your stake. If you have any more shares than that, then you’re
-taking some profits from other customers. If you have any less (or
-zero) shares, then an investor is capturing your profits.
-</p>
-
-<p>
-So, my allocation formula looks like this:
-</p>
-
-
-<div class="equation-container">
-<span class="equation">
-<object class="org-svg" aria-label="\begin{equation*}
-\label{eq:1}
-Your Spending * \frac{Earnings}{Revenue} = Your Shares * \frac{Earnings}{\# Shares}
-\end{equation*}
-" type="image/svg+xml" data="ltximg/latex7ZWedU_23d14ee262cf6a22471119b3ac72999d0213d230.svg">
-Sorry, your browser does not support SVG.</object>
-</span>
-<span class="equation-label">
-1
-</span>
-</div>
-
-<p>
-Interestingly, earnings cancels out in this formula, so we don’t
-actually need to know about profitability, just revenue. We want just
-enough shares so that the revenue taken from us is equal to the
-revenue our shares represent. This can further be simplified to:
-</p>
-
-
-<div class="equation-container">
-<span class="equation">
-<object class="org-svg" aria-label="\begin{equation*}
-\label{eq:2}
-Your Shares = Your Spending * \frac{\# Shares}{Revenue}
-\end{equation*}
-" type="image/svg+xml" data="ltximg/latexk8yjXV_19ad564c06042c19f0cfb816455488fec4696c1d.svg">
-Sorry, your browser does not support SVG.</object>
-</span>
-<span class="equation-label">
-2
-</span>
-</div>
-
-<p>
-To determine optimal allocation, the two things we will need to
-calculate are personal spending and shares per revenue. Personal
-spending is not too hard to figure out, but number of shares per
-revenue is not a common metric you usually find in prospectuses -
-usually number of shares is in the denominator not the numerator. But
-there is a related metric we can use for this: Revenue Per Share
-(RPS). So the above formula can be rewritten as:
-</p>
-
-
-<div class="equation-container">
-<span class="equation">
-<object class="org-svg" aria-label="\begin{equation*}
-\label{eq:3}
-Your Shares = \frac{Your Spending}{Revenue Per Share}
-\end{equation*}
-" type="image/svg+xml" data="ltximg/latexQkC6ou_f474e8b5610b82c7c32721d3bc6e649c99556d5b.svg">
-Sorry, your browser does not support SVG.</object>
-</span>
-<span class="equation-label">
-3
-</span>
-</div>
-
-<p>
-Since we cannot predict the future, we have to look backwards at these
-two metrics. For my own purposes, I am looking at 2023 numbers, which
-will hopefully even out some of the fluctuations in consumption that
-happens with seasonal changes.
-</p>
-<div id="outline-container-orge2400d6" class="outline-2">
-<h2 id="orge2400d6"><span class="section-number-2">1.</span> Example</h2>
-<div class="outline-text-2" id="text-1">
-<p>
-For this exercise, I’ve looked at my own utilities. I’ve omitted
-telephone &amp; cable which I don’t use. I also excluded cellular which is
-not quite a monopoly where I am (U.S. cellular networks include AT&amp;T,
-Dish, T-Mobile and Verizon).
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">Utility</th>
-<th scope="col" class="org-left">Ownership</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Electricity</td>
-<td class="org-left">Invester owned</td>
-</tr>
-
-<tr>
-<td class="org-left">Water</td>
-<td class="org-left">Publicly owned</td>
-</tr>
-
-<tr>
-<td class="org-left">Sewer</td>
-<td class="org-left">Publicly owned</td>
-</tr>
-
-<tr>
-<td class="org-left">Natural Gas</td>
-<td class="org-left">Invester owned</td>
-</tr>
-
-<tr>
-<td class="org-left">Trash</td>
-<td class="org-left">Invester owned</td>
-</tr>
-
-<tr>
-<td class="org-left">Internet</td>
-<td class="org-left">Invester owned</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-For where I live, water and sewer are publicly owned. All other
-utilities are owned by investors, and can be bought on the stock
-market. Here’s my spending for each of these utilities, as well as:
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-
-<col  class="org-left">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">Utility</th>
-<th scope="col" class="org-left">Stock symbol</th>
-<th scope="col" class="org-left">My 2023 Spending</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Electricity</td>
-<td class="org-left">NASDAQGS:EVRG</td>
-<td class="org-left">$1,374.58</td>
-</tr>
-
-<tr>
-<td class="org-left">Natural Gas</td>
-<td class="org-left">NYSE:OGS</td>
-<td class="org-left">$1,147.89</td>
-</tr>
-
-<tr>
-<td class="org-left">Trash</td>
-<td class="org-left">NYSE:GFL</td>
-<td class="org-left">$229.05</td>
-</tr>
-
-<tr>
-<td class="org-left">Internet</td>
-<td class="org-left">NASDAQ:GOOGL</td>
-<td class="org-left">$840</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-Some of this spending is rough estimates. Some percentage of spending
-in all of the above goes to sales tax, franchise fees, and other
-miscellaneous fees that may not actually reach the utility company.
-But, my opinion is a rough estimate is probably okay.
-</p>
-</div>
-<div id="outline-container-org244ec09" class="outline-3">
-<h3 id="org244ec09"><span class="section-number-3">1.1.</span> Utilities</h3>
-<div class="outline-text-3" id="text-1-1">
-</div>
-<div id="outline-container-org222ff01" class="outline-4">
-<h4 id="org222ff01"><span class="section-number-4">1.1.1.</span> Electricity</h4>
-<div class="outline-text-4" id="text-1-1-1">
-<p>
-Evergy is the only utility of electricity in my area. I was able to
-pull financial data from its 2023 10-K:
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">Evergy 2023</th>
-<th scope="col" class="org-left">(millions)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Revenue</td>
-<td class="org-left">$5,508.2</td>
-</tr>
-
-<tr>
-<td class="org-left">Net Income</td>
-<td class="org-left">$743.6</td>
-</tr>
-
-<tr>
-<td class="org-left">Number of shares</td>
-<td class="org-left">230</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-This gives RPS of $23.95/share. According to the above formula, I need
-to purchase 57.4 shares of Evergy. As of end of day June 3rd, 2023,
-Evergy traded at $52.29/share. So this would require a $3,001.45
-investment.
-</p>
-
-<p>
-Notably, this is looking at the profitability of the whole company.
-It’s possible that my specific home is more profitable than the
-average Evergy customer. For instance, a big cost for electricity is
-getting the power line to the home, which has already been done in my
-case. Or maybe some regions are more profitable than others. However,
-the same thing I think happens in public utilities - some houses are
-cheaper than others, yet the rates stay the same. So, I think looking
-at it from a whole company view is both simpler, and closely mirrors
-how public utilities actually run in practice.
-</p>
-</div>
-</div>
-<div id="outline-container-org3590939" class="outline-4">
-<h4 id="org3590939"><span class="section-number-4">1.1.2.</span> Natural Gas</h4>
-<div class="outline-text-4" id="text-1-1-2">
-<p>
-<a href="https://www.onegas.com/home/default.aspx">One Gas</a> is the only utility of natural gas in my area. I was able
-to pull financial from its 2023 10-K:
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">ONE Gas 2023</th>
-<th scope="col" class="org-left">(thousands)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Revenue</td>
-<td class="org-left">$2,371,990</td>
-</tr>
-
-<tr>
-<td class="org-left">Net Income</td>
-<td class="org-left">$231,232</td>
-</tr>
-
-<tr>
-<td class="org-left">Number of shares</td>
-<td class="org-left">55,600</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-This gives RPS of $42.66/share. According to the above formula, I need
-to purchase 26.91 shares of One Gas. As of end of day June 3rd, 2023,
-One Gas traded at $62.87/share. So this would require a $1,691.83 investment.
-</p>
-</div>
-</div>
-<div id="outline-container-org5dbb7ff" class="outline-4">
-<h4 id="org5dbb7ff"><span class="section-number-4">1.1.3.</span> Trash</h4>
-<div class="outline-text-4" id="text-1-1-3">
-<p>
-<a href="https://gflenv.com">GFL</a> is the trash service used in my neighborhood. Unlike the previous
-two companies, GFL is headquartered in Canada. However, it is still
-listed on the NYSE, so it can easily be purchased by Americans. The
-financial data is included in its 40-F instead of 10-K.
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">GFL 2023</th>
-<th scope="col" class="org-left">(millions)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Revenue</td>
-<td class="org-left">$7,515.5</td>
-</tr>
-
-<tr>
-<td class="org-left">Net Income</td>
-<td class="org-left">$32.2</td>
-</tr>
-
-<tr>
-<td class="org-left">Number of shares</td>
-<td class="org-left">408</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-This gives RPS of $18.42/share. According to the above formula, I need
-to purchase 12.43 shares of GFL. As of end of day June 3rd, 2023, GFL
-traded at $34.73/share. So this would require a $431.69 investment.
-</p>
-</div>
-</div>
-<div id="outline-container-org19993ab" class="outline-4">
-<h4 id="org19993ab"><span class="section-number-4">1.1.4.</span> Internet</h4>
-<div class="outline-text-4" id="text-1-1-4">
-<p>
-I’ve saved Google Fiber, now called <a href="https://fiber.google.com">GFiber</a>, for last because I think
-it is a special case in this. Alphabet (Google) is a huge company, and
-GFiber is only a small part of that. In financial statements, Alphabet
-has a broad category called "other bets" which includes GFiber as well
-as Waymo, Verily, and X. Other bets as a whole posted losses in the
-last couple of years. So most likely Alphabet is not making a profit
-on my $70/month I pay for GFiber. As a result, I think it doesn’t make
-sense to purchase shares in Alphabet.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-orgb37be7d" class="outline-3">
-<h3 id="orgb37be7d"><span class="section-number-3">1.2.</span> My Asset Allocation</h3>
-<div class="outline-text-3" id="text-1-2">
-<p>
-Here is what my asset allocation would look like:
-</p>
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-
-<col  class="org-left">
-
-<col  class="org-right">
-
-<col  class="org-right">
-</colgroup>
-<thead>
-<tr>
-<th scope="col" class="org-left">&#xa0;</th>
-<th scope="col" class="org-left">Investment</th>
-<th scope="col" class="org-right">% of company</th>
-<th scope="col" class="org-right">Allocation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="org-left">Electricity</td>
-<td class="org-left">$3,001.45</td>
-<td class="org-right">0.00000025%</td>
-<td class="org-right">59%</td>
-</tr>
-
-<tr>
-<td class="org-left">Natural Gas</td>
-<td class="org-left">$1,691.83</td>
-<td class="org-right">0.00000048%</td>
-<td class="org-right">33%</td>
-</tr>
-
-<tr>
-<td class="org-left">Trash</td>
-<td class="org-left">$431.69</td>
-<td class="org-right">0.00000003%</td>
-<td class="org-right">8%</td>
-</tr>
-</tbody>
-<tbody>
-<tr>
-<td class="org-left">Total</td>
-<td class="org-left">$5,124.96</td>
-<td class="org-right">&#xa0;</td>
-<td class="org-right">100%</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-While it may seem like a lot of money, this is actually much cheaper
-than I first thought it would cost. Most people don’t have this kind
-of money just sitting around, though.
-</p>
-
-<p>
-Unlike most asset allocations, the percentages will change every year.
-For example, increased consumption of natural gas would mean higher
-allocation of natural gas. Increased price of natural gas, however,
-should be neutral on natural gas’s allocation because while revenue
-per share is going up, so is your personal spending.
-</p>
-
-<p>
-The price of these shares will also change over time, but the allocation is
-really based on number of shares, not price. So, any price change
-shoudn’t require reallocation, but every time new revenue numbers come
-out, you may want to <a href="https://www.bogleheads.org/wiki/Rebalancing">rebalance</a>.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-orgfd3a45d" class="outline-2">
-<h2 id="orgfd3a45d"><span class="section-number-2">2.</span> Open Questions</h2>
-<div class="outline-text-2" id="text-2">
 <ul class="org-ul">
-<li><p>
-What’s the risk to this allocation?
-</p>
-
-<p>
-I think by purchasing utilities, you are taking on risk that are
-held by the shareholders. So, in the event of bankruptcy, your
-equity would be wiped out. However, I’m skeptical that public
-utilities wouldn’t be bailed out in the event of insolvency. Also,
-publicly owned utilities already have this problem - ratepayers (and
-maybe also taxpayers) would be on the hook if the utility were
-insolvent, so it may not be much worse than that. I haven’t yet
-researched any cases of for-profit or pubicly owned utilities
-becoming insolvent.
-</p></li>
-
-<li><p>
-What if you own your utilities through an index fund already?
-</p>
-
-<p>
-I think you can think of your index fund as a separate pool of money
-from your direct ownership of utilities. Index funds are used to
-reduce overall risk, while this strategy is intended to capture the
-profits from your utility payments.
-</p></li>
-
-<li><p>
-What if everyone did this?
-</p>
-
-<p>
-It would be interesting if every ratepayer did this by buying all
-the shares of each utility. Would the utility become de facto
-publicly owned? Would company management care as much about rates as
-profits? All are fascinating questions that I don’t think we can
-answer.
-</p>
-
-<p>
-Another crazy idea: what if publicly owned utilities gave each of
-their ratepayers shares: 1 share for $100 in spending. It would let
-ratepayers sell their shares if they needed money in return for
-higher realized rates rates. But it would be unclear how you would
-ensure future ratepayers also get equity. Perhaps it could work
-similar to how ESOP programs work in some workplaces.
-</p></li>
-
-<li><p>
-Don’t state energy regulators represent consumers already?
-</p>
-
-<p>
-State regulators do have a large role in regulation of energy and
-natural gas. They seem to mostly focus on pushing the utilities to
-keep rates low. But even the strictist state regulators will
-recognize a profit needs to be paid to shareholders each year.
-</p></li>
-
-<li><p>
-What are some other applications of this?
-</p>
-
-<p>
-You could take this allocation formula to other applications where
-you consume goods. For instance, if you regularly spend $100/month
-at Amazon, you could buy ($1200/Amazon RPS) shares in Amazon (where
-Amazon’s 2023 RPS is $55.78). This probably doesn’t work for Amazon
-in particular since they are a very diverse business and product
-sales like Amazon.com is probably less profitable than service sales
-like AWS. If you could purchase just the Amazon.com side of the
-business, you could perhaps do something like this. It might even be
-possible to do it yourself with some clever use of options trading.
-Perhaps, a business relying heavily on AWS would want to reap some
-of the profits they contribute to. There’s also a risk of being
-doubly exposed to risk in Amazon however - both your cloud platform
-and your balance sheet are effected if AWS becomes unprofitable.
-</p></li>
+<li>teen births continued to decline, falling to record lows<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></li>
+<li>incarceration fell<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup> and violent crime continued to decline<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup></li>
+<li>home internet and cell plans became faster at better prices<sup><a id="fnr.4" class="footref" href="#fn.4" role="doc-backlink">4</a></sup></li>
+<li>cigarette smoking continued to decline<sup><a id="fnr.5" class="footref" href="#fn.5" role="doc-backlink">5</a></sup></li>
+<li>consumer technology became cheaper and more interoperable (LED
+TVs<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup>, LED lightbulbs, USB-C<sup><a id="fnr.7" class="footref" href="#fn.7" role="doc-backlink">7</a></sup>, chip and contactless cards)</li>
+<li>digital navigation made visiting new places easier (turn-by-turn;
+real-time road closure, traffic, and transit updates)</li>
+<li>energy became cleaner and more renewable<sup><a id="fnr.8" class="footref" href="#fn.8" role="doc-backlink">8</a></sup> while the air became
+cleaner<sup><a id="fnr.9" class="footref" href="#fn.9" role="doc-backlink">9</a></sup></li>
 </ul>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+The birth rate for teens 15–19 went from 41.1 per 1,000 in 2006
+to 11.7 in 2025, a record low and down 72% (<a href="https://data.cdc.gov/d/rg8a-czmp">CDC</a>, <a href="https://www.cdc.gov/nchs/pressroom/releases/20260409.html">NCHS</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+At the end of 2006 there were 501 sentenced prisoners per
+100,000 U.S. residents. At the end of 2023 it was 360, down 28% (<a href="https://bjs.ojp.gov/library/publications/prisoners-2006">BJS
+Prisoners in 2006</a> and <a href="https://bjs.ojp.gov/library/publications/prisoners-2023-statistical-tables">Prisoners in 2023</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+The FBI’s violent crime rate went from 477.3 per 100,000 in
+2006 to 327.6 in 2025, down 31% (<a href="https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads">FBI Crime in the United States, 2025</a>,
+Table 1).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4" role="doc-backlink">4</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+BLS’s price index for wireless phone service fell 29% from 2006
+to 2026 (<a href="https://data.bls.gov/timeseries/CUUR0000SEED03">BLS CPI series CUUR0000SEED03</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5" role="doc-backlink">5</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+20.8% of U.S. adults smoked cigarettes in 2006. In 2024 it was
+9.9% (<a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5644a2.htm">CDC Cigarette Smoking Among Adults — United States, 2006</a> and
+<a href="https://www.cdc.gov/nchs/data/hestat/hestat115.htm">NCHS Health E-Stat 115</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6" role="doc-backlink">6</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+BLS’s price index for televisions fell 96% from 2006 to 2026
+(<a href="https://data.bls.gov/timeseries/CUUR0000SERA01">BLS CPI series CUUR0000SERA01</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7" role="doc-backlink">7</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Apple, the long holdout, finally switched the iPhone to USB-C
+in 2023, so the same connector now works for virtually all new
+electronic devices (<a href="https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/">Apple</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8" role="doc-backlink">8</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Wind and utility-scale solar made a record 17% of U.S.
+electricity in 2025, up from less than 1% in 2005 (<a href="https://www.eia.gov/todayinenergy/detail.php?id=67367">EIA</a>).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.9" class="footnum" href="#fnr.9" role="doc-backlink">9</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
+Annual average fine particle (PM2.5) pollution fell 45% from
+2000 to 2025, and sulfur dioxide fell about 90% (<a href="https://www.epa.gov/air-trends/air-quality-national-summary">EPA, Air Quality —
+National Summary</a>).
+</p></div></div>
+
+
 </div>
-</div>
-<div class="taglist"></div><div id="archive">
+</div><div class="taglist"></div><div id="archive">
 <a href="https://matthewbauer.us/blog/archive.html">Other posts</a>
 </div>
 </div>

@@ -3,7 +3,7 @@
 	font-weight: 200;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-ExtraLight"),
 	     url("fonts/EOT/SourceCodePro-ExtraLight.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-ExtraLight.ttf.woff2") format("woff2"),
@@ -17,7 +17,7 @@
 	font-weight: 200;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-ExtraLightIt"),
 	     url("fonts/EOT/SourceCodePro-ExtraLightIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-ExtraLightIt.ttf.woff2") format("woff2"),
@@ -31,7 +31,7 @@
 	font-weight: 300;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Light"),
 	     url("fonts/EOT/SourceCodePro-Light.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Light.ttf.woff2") format("woff2"),
@@ -45,7 +45,7 @@
 	font-weight: 300;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-LightIt"),
 	     url("fonts/EOT/SourceCodePro-LightIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-LightIt.ttf.woff2") format("woff2"),
@@ -59,7 +59,7 @@
 	font-weight: 400;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Regular"),
 	     url("fonts/EOT/SourceCodePro-Regular.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Regular.ttf.woff2") format("woff2"),
@@ -73,7 +73,7 @@
 	font-weight: 400;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-It"),
 	     url("fonts/EOT/SourceCodePro-It.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-It.ttf.woff2") format("woff2"),
@@ -87,7 +87,7 @@
 	font-weight: 500;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Medium"),
 	     url("fonts/EOT/SourceCodePro-Medium.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Medium.ttf.woff2") format("woff2"),
@@ -101,7 +101,7 @@
 	font-weight: 500;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-MediumIt"),
 	     url("fonts/EOT/SourceCodePro-MediumIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-MediumIt.ttf.woff2") format("woff2"),
@@ -115,7 +115,7 @@
 	font-weight: 600;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Semibold"),
 	     url("fonts/EOT/SourceCodePro-Semibold.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Semibold.ttf.woff2") format("woff2"),
@@ -129,7 +129,7 @@
 	font-weight: 600;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-SemiboldIt"),
 	     url("fonts/EOT/SourceCodePro-SemiboldIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-SemiboldIt.ttf.woff2") format("woff2"),
@@ -143,7 +143,7 @@
 	font-weight: 700;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Bold"),
 	     url("fonts/EOT/SourceCodePro-Bold.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Bold.ttf.woff2") format("woff2"),
@@ -157,7 +157,7 @@
 	font-weight: 700;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-BoldIt"),
 	     url("fonts/EOT/SourceCodePro-BoldIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-BoldIt.ttf.woff2") format("woff2"),
@@ -171,7 +171,7 @@
 	font-weight: 900;
 	font-style: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-Black"),
 	     url("fonts/EOT/SourceCodePro-Black.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-Black.ttf.woff2") format("woff2"),
@@ -185,7 +185,7 @@
 	font-weight: 900;
 	font-style: italic;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("SourceCodePro-BlackIt"),
 	     url("fonts/EOT/SourceCodePro-BlackIt.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/TTF/SourceCodePro-BlackIt.ttf.woff2") format("woff2"),
@@ -199,7 +199,7 @@
 	font-style: normal;
 	font-weight: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("Charter"),
 	     url("fonts/EOT/charter_regular-webfont.eot") format("embedded-opentype"),
 	     url("fonts/WOFF/charter_regular-webfont.woff") format("woff");
@@ -210,7 +210,7 @@
 	font-style: italic;
 	font-weight: normal;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("Charter-Italic"),
 	     url("fonts/EOT/charter_italic-webfont.eot") format("embedded-opentype"),
 	     url("fonts/WOFF/charter_italic-webfont.woff") format("woff");
@@ -221,7 +221,7 @@
 	font-style: normal;
 	font-weight: bold;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("Charter-Bold"),
 	     url("fonts/EOT/charter_bold-webfont.eot") format("embedded-opentype"),
 	     url("fonts/WOFF/charter_bold-webfont.woff") format("woff");
@@ -232,7 +232,7 @@
 	font-style: italic;
 	font-weight: bold;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("Charter-BoldIt"),
 	     url("fonts/EOT/charter_bold_italic-webfont.eot") format("embedded-opentype"),
 	     url("fonts/WOFF/charter_bold_italic-webfont.woff") format("woff");
@@ -243,7 +243,7 @@
 	font-style: normal;
 	font-weight: 300;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("FiraSans-Light"),
 	     url("fonts/EOT/FiraSans-Light.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/FiraSans-Light.woff2") format("woff2"),
@@ -257,7 +257,7 @@
 	font-style: italic;
 	font-weight: 300;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("FiraSans-LightItalic"),
 	     url("fonts/EOT/FiraSans-LightItalic.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/FiraSans-LightItalic.woff2") format("woff2"),
@@ -271,7 +271,7 @@
 	font-style: normal;
 	font-weight: 400;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("FiraSans-Regular"),
 	     url("fonts/EOT/FiraSans-Regular.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/FiraSans-Regular.woff2") format("woff2"),
@@ -285,7 +285,7 @@
 	font-style: normal;
 	font-weight: 600;
 	font-stretch: normal;
-	font-display: optional;
+	font-display: swap;
 	src: local("FiraSans-Medium"),
 	     url("fonts/EOT/FiraSans-Medium.eot") format("embedded-opentype"),
 	     url("fonts/WOFF2/FiraSans-Medium.woff2") format("woff2"),
@@ -357,7 +357,6 @@ html, body {
 	overflow-x: hidden;
 }
 
-@viewport { width: device-width; }
 @media all { html { font-size: 22px; } }
 @media all and (max-width:920px) { html { font-size: 22px; } }
 @media all and (max-width:880px) { html { font-size: 21px; } }
@@ -369,7 +368,6 @@ html, body {
 @media all and (max-width:640px) { html { font-size: 15px; } }
 @media all and (max-width:600px) { html { font-size: 14px; } }
 @media all and (max-width:560px) { html { font-size: 13px; } }
-@media all and (max-width:520px) { html { font-size: 12px; } }
 @media all and (max-width:520px) { html { font-size: 18px; } }
 
 body {
@@ -397,7 +395,7 @@ body > * {
 
 li {
 	break-inside: avoid-column;
-	hypens: auto;
+	hyphens: auto;
 	margin: 1em 0;
 }
 
@@ -465,7 +463,7 @@ code {
 	font-size: 80%;
 	word-break: keep-all;
 	font-weight: 500;
-	hypens: none;
+	hyphens: none;
 	white-space: nowrap;
 }
 
@@ -499,7 +497,7 @@ a {
 	text-decoration: none;
 	transition-property: background;
 	transition-duration: 0.2s;
-	hypens: none;
+	hyphens: none;
 }
 
 a:active { color: #777; }
@@ -705,100 +703,6 @@ pre.src {
 	position: relative;
 	overflow: auto;
 }
-pre.src:before {
-	display: none;
-	font-weight: bolder;
-	position: absolute;
-	overflow: visible;
-	background-color: white;
-	top: 0;
-	right: 0;
-	padding: 3px;
-	border: 1px solid black;
-}
-pre.src:hover:before { display: none; }
-pre.src-nix:before  { content: "Nix";	}
-pre.src-asymptote:before { content: "Asymptote"; }
-pre.src-awk:before { content: "Awk"; }
-pre.src-C:before { content: "C"; }
-pre.src-clojure:before { content: "Clojure"; }
-pre.src-css:before { content: "CSS"; }
-pre.src-D:before { content: "D"; }
-pre.src-ditaa:before { content: "ditaa"; }
-pre.src-dot:before { content: "Graphviz"; }
-pre.src-calc:before { content: "Emacs Calc"; }
-pre.src-emacs-lisp:before { content: "Emacs Lisp"; }
-pre.src-fortran:before { content: "Fortran"; }
-pre.src-gnuplot:before { content: "gnuplot"; }
-pre.src-haskell:before { content: "Haskell"; }
-pre.src-hledger:before { content: "hledger"; }
-pre.src-java:before { content: "Java"; }
-pre.src-js:before { content: "Javascript"; }
-pre.src-latex:before { content: "LaTeX"; }
-pre.src-ledger:before { content: "Ledger"; }
-pre.src-lisp:before { content: "Lisp"; }
-pre.src-lilypond:before { content: "Lilypond"; }
-pre.src-lua:before { content: "Lua"; }
-pre.src-matlab:before { content: "MATLAB"; }
-pre.src-mscgen:before { content: "Mscgen"; }
-pre.src-ocaml:before { content: "Objective Caml"; }
-pre.src-octave:before { content: "Octave"; }
-pre.src-org:before { content: "Org mode"; }
-pre.src-oz:before { content: "OZ"; }
-pre.src-plantuml:before { content: "Plantuml"; }
-pre.src-processing:before { content: "Processing.js"; }
-pre.src-python:before { content: "Python"; }
-pre.src-R:before { content: "R"; }
-pre.src-ruby:before { content: "Ruby"; }
-pre.src-sass:before { content: "Sass"; }
-pre.src-scheme:before { content: "Scheme"; }
-pre.src-screen:before { content: "Gnu Screen"; }
-pre.src-sed:before { content: "Sed"; }
-pre.src-sh:before { content: "shell"; }
-pre.src-sql:before { content: "SQL"; }
-pre.src-sqlite:before { content: "SQLite"; }
-pre.src-forth:before { content: "Forth"; }
-pre.src-io:before { content: "IO"; }
-pre.src-J:before { content: "J"; }
-pre.src-makefile:before { content: "Makefile"; }
-pre.src-maxima:before { content: "Maxima"; }
-pre.src-perl:before { content: "Perl"; }
-pre.src-picolisp:before { content: "Pico Lisp"; }
-pre.src-scala:before { content: "Scala"; }
-pre.src-shell:before { content: "Shell Script"; }
-pre.src-ebnf2ps:before { content: "ebfn2ps"; }
-pre.src-cpp:before  { content: "C++"; }
-pre.src-abc:before  { content: "ABC"; }
-pre.src-coq:before  { content: "Coq"; }
-pre.src-groovy:before  { content: "Groovy"; }
-pre.src-bash:before  { content: "bash"; }
-pre.src-csh:before  { content: "csh"; }
-pre.src-ash:before  { content: "ash"; }
-pre.src-dash:before  { content: "dash"; }
-pre.src-ksh:before  { content: "ksh"; }
-pre.src-mksh:before  { content: "mksh"; }
-pre.src-posh:before  { content: "posh"; }
-pre.src-ada:before { content: "Ada"; }
-pre.src-asm:before { content: "Assembler"; }
-pre.src-caml:before { content: "Caml"; }
-pre.src-delphi:before { content: "Delphi"; }
-pre.src-html:before { content: "HTML"; }
-pre.src-idl:before { content: "IDL"; }
-pre.src-mercury:before { content: "Mercury"; }
-pre.src-metapost:before { content: "MetaPost"; }
-pre.src-modula-2:before { content: "Modula-2"; }
-pre.src-pascal:before { content: "Pascal"; }
-pre.src-ps:before { content: "PostScript"; }
-pre.src-prolog:before { content: "Prolog"; }
-pre.src-simula:before { content: "Simula"; }
-pre.src-tcl:before { content: "tcl"; }
-pre.src-tex:before { content: "TeX"; }
-pre.src-plain-tex:before { content: "Plain TeX"; }
-pre.src-verilog:before { content: "Verilog"; }
-pre.src-vhdl:before { content: "VHDL"; }
-pre.src-xml:before { content: "XML"; }
-pre.src-nxml:before { content: "XML"; }
-pre.src-conf:before { content: "Configuration File"; }
 pre.src.src-sh span { background-color: inherit; }
 pre span.org-builtin {color:#006FE0;font-weight:bold;}
 pre span.org-string {color:#008000;}
@@ -867,6 +771,64 @@ td.center { text-align: center; }
   display: table-cell;
   text-align: right;
   vertical-align: middle;
+}
+
+/*
+ * Links and focus
+ */
+
+/* Underline links in post text, but not titles or footnote numbers. */
+#content p a:not(.footref):not(.footnum),
+#content li a:not(.footref):not(.footnum) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+	outline: 2px solid #933;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/*
+ * Dark mode
+ */
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+	html, body {
+		background: #151515;
+		color: #ddd;
+	}
+	a { color: #8ab4f8; }
+	a:visited { color: #c58af9; }
+	a:hover { background: #2a2222; }
+	a:focus-visible { outline-color: #e88; }
+	hr { background-color: #555; }
+	pre {
+		background-color: #1e1e1e;
+		border-color: #333;
+		box-shadow: none;
+	}
+	.tag { background-color: #333; }
+	.inlinetask { background: #33331a; }
+	.code-highlighted, .org-info-js_search-highlight { background-color: #665c00; color: inherit; }
+	#archive, h2.post-title { border-color: #aaa; }
+	/* The light-theme syntax colors are too dark on a dark background. */
+	pre span.org-keyword, pre span.org-nix-keyword,
+	pre span.org-org-document-title, pre span.org-org-document-info { color: #82aaff; }
+	pre span.org-builtin, pre span.org-nix-builtin { color: #4fc1ff; }
+	pre span.org-string, pre span.org-nix-string { color: #7ec16e; }
+	pre span.org-variable-name, pre span.org-nix-variable-name,
+	pre span.org-org-document-info-keyword { color: #d38fd8; }
+	pre span.org-function-name, pre span.org-nix-function-name { color: #6cb6ff; }
+	pre span.org-type, pre span.org-nix-type { color: #b392f0; }
+	pre span.org-constant, pre span.org-nix-constant { color: #f47067; }
+	pre span.org-preprocessor, pre span.org-nix-preprocessor { color: #a0a0a0; }
+	pre span.org-comment, pre span.org-comment-delimiter,
+	pre span.org-nix-comment, pre span.org-nix-comment-delimiter { color: #9a9a90; }
 }
 
 /* Local Variables: */

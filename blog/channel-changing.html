@@ -5,19 +5,20 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Channel Changing with Nix</title>
+<meta property="og:title" content="Channel Changing with Nix">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/channel-changing.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">12 May 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/channel-changing.html">Channel Changing with Nix</a></h1>
-
-<div id="outline-container-orgaf92fe0" class="outline-2">
-<h2 id="orgaf92fe0"><span class="section-number-2">1</span> Introduction to channels</h2>
+<div class="post-date">13 May 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/channel-changing.html">Channel Changing with Nix</a></h1>
+<div id="outline-container-org8aedb23" class="outline-2">
+<h2 id="org8aedb23"><span class="section-number-2">1.</span> Introduction to channels</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 One of the many underappreciated feature of Nix is its ability to
@@ -31,23 +32,22 @@ support for Import From Derivation.
 First, I will provide some code to get us started. This Nix script is
 what I use as my “channel changer”. It bootstraps the use of old
 channels. In Nix-world, channels are just what we call the CI-tested
-branch of NixOS/Nixpkgs<sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup>. The NixOS maintainers have been making
+branch of NixOS/Nixpkgs<sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup>. The NixOS maintainers have been making
 releases consistently since 2013, so there is a lot of interesting
 history.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org3e4cfdf" class="outline-2">
-<h2 id="org3e4cfdf"><span class="section-number-2">2</span> Channel changing</h2>
+<div id="outline-container-orgb0ddfc5" class="outline-2">
+<h2 id="orgb0ddfc5"><span class="section-number-2">2.</span> Channel changing</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Here is my script that I will refer to later on in the post
-as “channels.nix” (be sure to try it out yourself!)<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>
+as “channels.nix” (be sure to try it out yourself!)<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-keyword">let</span> <span class="org-nix-attribute">mapAttrs</span> = f: set: builtins.listToAttrs (
+<pre class="src src-nix"><code><span class="org-nix-keyword">let</span> <span class="org-nix-attribute">mapAttrs</span> = f: set: builtins.listToAttrs (
       <span class="org-nix-builtin">map</span> (attr: { <span class="org-nix-attribute">name</span> = attr; <span class="org-nix-attribute">value</span> = f set.${attr}; })
           (builtins.attrNames set));
     <span class="org-nix-attribute">channels</span> = {
@@ -65,22 +65,21 @@ as “channels.nix” (be sure to try it out yourself!)<sup><a id="fnr.2" class=
      <span class="org-nix-builtin">import</span> (builtins.fetchTarball
              <span class="org-string">"https://nixos.org/channels/nixos-</span><span class="org-nix-antiquote">${</span>v<span class="org-nix-antiquote">}</span><span class="org-string">/nixexprs.tar.xz"</span>) {})
    channels
-</pre>
+</code></pre>
 </div>
 
 <p>
 As you can see from the script there have been 9 releases in total. We
 use a different letter of the alphabet for each release, starting with
-A for Aardvark. We are now up to I for Impala<sup><a id="fnr.3" class="footref" href="#fn.3">3</a></sup>. New releases
+A for Aardvark. We are now up to I for Impala<sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup>. New releases
 happen every 6 months with Aardvark released in December 2013. The
 releases are versioned as <code>YY.MM</code> which is a common practice for Linux
 distros.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgf30cd27" class="outline-2">
-<h2 id="orgf30cd27"><span class="section-number-2">3</span> ‘nix run’ magic</h2>
+<div id="outline-container-orgcce8cf9" class="outline-2">
+<h2 id="orgcce8cf9"><span class="section-number-2">3.</span> ‘nix run’ magic</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 In my Nix script, I have created an “attribute” for each version that
@@ -89,14 +88,13 @@ them. Here is the command to run <code>hello</code> world from Hummingbird.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix hummingbird.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix hummingbird.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 Hello, world!
 </pre>
-
 
 <p>
 This has run the <code>hello</code> executable from the hummingbird release.
@@ -113,8 +111,8 @@ ourselves to just hello. Let’s try out cowsay first.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix impala.cowsay -c cowsay hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix impala.cowsay -c cowsay hello
+</code></pre>
 </div>
 
 <pre class="example">
@@ -128,14 +126,13 @@ ourselves to just hello. Let’s try out cowsay first.
                 ||     ||
 </pre>
 
-
 <p>
 There are many, many more of these commands. I’ve included a few below
 for you to try out on your own.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Look up the weather</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Look up the weather</span>
 nix run -f channels.nix impala.curl -c curl wttr.in/seville
 
 <span class="org-comment-delimiter"># </span><span class="org-comment">Download music</span>
@@ -156,19 +153,18 @@ nix run -f channels.nix impala.nethack -c nethack
 
 <span class="org-comment-delimiter"># </span><span class="org-comment">Get your fortune</span>
 nix run -f channels.nix impala.fortune -c fortune
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgde41ef0" class="outline-2">
-<h2 id="orgde41ef0"><span class="section-number-2">4</span> The macOS+Nix odyssey</h2>
+<div id="outline-container-orgcc993c1" class="outline-2">
+<h2 id="orgcc993c1"><span class="section-number-2">4.</span> The macOS+Nix odyssey</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The fact that Nix works so well on macOS is a miracle in its own
 right. Apple has a proprietary ABI but Nix is intended to be used with
 free software. To get around this, many hacks are necessary including
-taking Apple’s standard C library<sup><a id="fnr.4" class="footref" href="#fn.4">4</a></sup>. Anyway, I was interested in how
+taking Apple’s standard C library<sup><a id="fnr.4" class="footref" href="#fn.4" role="doc-backlink">4</a></sup>. Anyway, I was interested in how
 well the binaries produced by Nixpkgs hold up on my MacBook. For
 reference, here are the versions of macOS available when each release
 happened. Those familiar with macOS internals will remember some
@@ -244,24 +240,22 @@ tester, of course, not comprehensive.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix impala.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix impala.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 Hello, world!
 </pre>
-
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix hummingbird.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix hummingbird.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 Hello, world!
 </pre>
-
 
 <p>
 But now let’s test Gorilla. It was released when macOS Sierra was
@@ -269,8 +263,8 @@ still around but the ABI should be compatible.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix gorilla.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix gorilla.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
@@ -280,16 +274,15 @@ dyld: Library not loaded: /usr/lib/system/libsystem_coretls.dylib
 sh: line 1: 23628 Abort trap: 6           nix run -f channels.nix gorilla.hello -c hello
 </pre>
 
-
 <p>
 Oh no!
 </p>
 
 <p>
-We can see that libSystem 10.11 has been downloaded for us<sup><a id="fnr.5" class="footref" href="#fn.5">5</a></sup>.
+We can see that libSystem 10.11 has been downloaded for us<sup><a id="fnr.5" class="footref" href="#fn.5" role="doc-backlink">5</a></sup>.
 However, libSystem is referring to an image that isn’t on our machine.
 <code>libsystem_coretls.dylib</code> must have existed in 10.11 macOS but been
-removed since then<sup><a id="fnr.6" class="footref" href="#fn.6">6</a></sup>.
+removed since then<sup><a id="fnr.6" class="footref" href="#fn.6" role="doc-backlink">6</a></sup>.
 </p>
 
 <p>
@@ -298,14 +291,13 @@ backwards. But, I want to try Flounder just to see what happens.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix flounder.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix flounder.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 Hello, world!
 </pre>
-
 
 <p>
 Amazingly, it worked! I am still not sure what the differences are,
@@ -314,8 +306,8 @@ out Emu to see what happens there.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix emu.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix emu.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
@@ -323,10 +315,9 @@ builder for '/nix/store/s41jnb4kmxxbwj40c5l88k9ma0mwfy0b-hello-2.10.drv' failed 
 error: build of '/nix/store/s41jnb4kmxxbwj40c5l88k9ma0mwfy0b-hello-2.10.drv' failed
 </pre>
 
-
 <p>
 Wow! Again we hit an issue. This is the infamouse <code>Illegal
-instruction: 4</code> bug that is frequently hit in Nixpkgs<sup><a id="fnr.7" class="footref" href="#fn.7">7</a></sup>. It occurs
+instruction: 4</code> bug that is frequently hit in Nixpkgs<sup><a id="fnr.7" class="footref" href="#fn.7" role="doc-backlink">7</a></sup>. It occurs
 when an executable uses instructions that have been blocked by the XNU
 kernel. This is usually because they are considered insecure so a
 patch is needed to fix it. We no longer support Emu, so this is
@@ -335,8 +326,8 @@ though.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix dingo.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix dingo.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
@@ -361,7 +352,6 @@ cannot build derivation '/nix/store/lqjabx84kndk75y8m0lq7zh5190k6zzz-hello-2.10.
 error: build of '/nix/store/lqjabx84kndk75y8m0lq7zh5190k6zzz-hello-2.10.drv' failed
 </pre>
 
-
 <p>
 This is a curious error because it is very different from the previous
 one. Back here we were still using Clang 3.3 &amp; it looks like
@@ -371,47 +361,43 @@ remembers that time better. Let’s keep going.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix caterpillar.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix caterpillar.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 error: attribute 'hello' in selection path 'caterpillar.hello' not found
 </pre>
 
-
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix baboon.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix baboon.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 error: attribute 'hello' in selection path 'baboon.hello' not found
 </pre>
 
-
 <div class="org-src-container">
-<pre class="src src-sh">nix run -f channels.nix aardvark.hello -c hello
-</pre>
+<pre class="src src-sh"><code>nix run -f channels.nix aardvark.hello -c hello
+</code></pre>
 </div>
 
 <pre class="example">
 error: attribute 'hello' in selection path 'aardvark.hello' not found
 </pre>
 
-
 <p>
 I’ve grouped them together because they have the same output. It
 appears that <code>hello</code> was not available back then! I’m not sure what is
 going on. Again, I will defer to someone else to explain why this
 happens. But, I know for a fact that GNU Hello is one of the first
-packages to be packaged in the Nix language<sup><a id="fnr.8" class="footref" href="#fn.8">8</a></sup>.
+packages to be packaged in the Nix language<sup><a id="fnr.8" class="footref" href="#fn.8" role="doc-backlink">8</a></sup>.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org1abfa7b" class="outline-2">
-<h2 id="org1abfa7b"><span class="section-number-2">5</span> Conclusion</h2>
+<div id="outline-container-org7bc90c9" class="outline-2">
+<h2 id="org7bc90c9"><span class="section-number-2">5.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 I wanted to also look at what happens on Linux when you go back
@@ -434,7 +420,7 @@ can be done in Nix.
 <h2 class="footnotes">Footnotes: </h2>
 <div id="text-footnotes">
 
-<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1">1</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 The difference between NixOS &amp; Nixpkgs can sometimes cause
 confusion especially because they are hosted in the same repository.
 We usually refer to NixOS for the Linux-specific distro while Nixpkgs
@@ -442,45 +428,45 @@ refers to the cross-platform set of packages. Here I am referring to
 them collectively.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2">2</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2" role="doc-backlink">2</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Note that the channel changing script is not necessary. You can
 always refer to the Nixpkgs version directly with the <code>-f</code> argument.
 The script is just an easy way to introduce people to the concept.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3">3</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3" role="doc-backlink">3</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 The in-development version of NixOS/Nixpkgs will be a J for
 Jackrabbit.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4">4</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.4" class="footnum" href="#fnr.4" role="doc-backlink">4</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Apple’s C standard library is called libSystem. Note that
 unlike Glibc &amp; Musl it contains much, much more than what is needed to
 compile simple C programs.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5">5</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.5" class="footnum" href="#fnr.5" role="doc-backlink">5</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 Note that the same libSystem is used for all of Nixpkgs to
 peliminate having to do SDK detection. Eventually we will update this
 to 10.12 or 10.13 but we prefer to stay a couple releases behind.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6">6</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.6" class="footnum" href="#fnr.6" role="doc-backlink">6</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 This is not a complete explanation, but the best I can do for
 those not aware of the internals of Nixpkgs.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7">7</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.7" class="footnum" href="#fnr.7" role="doc-backlink">7</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 See GitHub issue <a href="https://github.com/NixOS/nixpkgs/issues/17372">#17372</a>.
 </p></div></div>
 
-<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8">8</a></sup> <div class="footpara"><p class="footpara">
+<div class="footdef"><sup><a id="fn.8" class="footnum" href="#fnr.8" role="doc-backlink">8</a></sup> <div class="footpara" role="doc-footnote"><p class="footpara">
 See release <a href="https://github.com/NixOS/nixpkgs/tree/0.5">0.5</a>.
 </p></div></div>
 
 
 </div>
-</div></div>
+</div><div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

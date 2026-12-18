@@ -5,16 +5,18 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Announcing Nixiosk</title>
+<meta property="og:title" content="Announcing Nixiosk">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/nixiosk.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">22 Mar 2020</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nixiosk.html">Announcing Nixiosk</a></h1>
+<div class="post-date">23 Mar 2020</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nixiosk.html">Announcing Nixiosk</a></h1>
 <p>
 Today I’m announcing a project I’ve been working on for the last few
 weeks. I’m calling it Nixiosk which is kind of a smashing together of
@@ -43,13 +45,12 @@ Both systems seem to be working pretty well.
 <p>
 GitHub: <a href="https://github.com/matthewbauer/nixiosk">https://github.com/matthewbauer/nixiosk</a>
 </p>
-
-<div id="outline-container-org11baea3" class="outline-2">
-<h2 id="org11baea3"><span class="section-number-2">1</span> Deploying</h2>
+<div id="outline-container-org0918e89" class="outline-2">
+<h2 id="org0918e89"><span class="section-number-2">1.</span> Deploying</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org3936587" class="outline-3">
-<h3 id="org3936587"><span class="section-number-3">1.1</span> Install Nix</h3>
+<div id="outline-container-org1b574ea" class="outline-3">
+<h3 id="org1b574ea"><span class="section-number-3">1.1.</span> Install Nix</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 If you haven’t already, you need to install Nix. This can be done
@@ -57,14 +58,13 @@ through the installer:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ bash &lt;(curl -L https://nixos.org/nix/install)
-</pre>
+<pre class="src src-sh"><code>$ bash &lt;(curl -L https://nixos.org/nix/install)
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org9c45d30" class="outline-3">
-<h3 id="org9c45d30"><span class="section-number-3">1.2</span> Cache</h3>
+<div id="outline-container-orgef247b2" class="outline-3">
+<h3 id="orgef247b2"><span class="section-number-3">1.2.</span> Cache</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 To speed things up, you should setup a binary cache for nixiosk. This
@@ -72,8 +72,8 @@ can be done easily through <a href="https://nixiosk.cachix.org/">Cachix</a>. Fir
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix-env -iA cachix -f https://cachix.org/api/v1/install
-</pre>
+<pre class="src src-sh"><code>$ nix-env -iA cachix -f https://cachix.org/api/v1/install
+</code></pre>
 </div>
 
 <p>
@@ -81,14 +81,13 @@ Then, use the nixiosk cache:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ cachix use nixiosk
-</pre>
+<pre class="src src-sh"><code>$ cachix use nixiosk
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org16dc38e" class="outline-3">
-<h3 id="org16dc38e"><span class="section-number-3">1.3</span> Configuration</h3>
+<div id="outline-container-org0d7b9d7" class="outline-3">
+<h3 id="org0d7b9d7"><span class="section-number-3">1.3.</span> Configuration</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 To make things simple, it just reads from an ad-hoc JSON file that
@@ -97,30 +96,30 @@ this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-json">{
-    <span class="org-keyword">"hostName"</span>: <span class="org-string">"nixiosk"</span>,
-    <span class="org-keyword">"hardware"</span>: <span class="org-string">"raspberryPi4"</span>,
-    <span class="org-keyword">"authorizedKeys"</span>: [],
-    <span class="org-keyword">"program"</span>: {
-        <span class="org-keyword">"package"</span>: <span class="org-string">"epiphany"</span>,
-        <span class="org-keyword">"executable"</span>: <span class="org-string">"/bin/epiphany"</span>,
-        <span class="org-keyword">"args"</span>: [<span class="org-string">"https://en.wikipedia.org/"</span>]
+<pre class="src src-json"><code>{
+    "hostName": "nixiosk",
+    "hardware": "raspberryPi4",
+    "authorizedKeys": [],
+    "program": {
+        "package": "epiphany",
+        "executable": "/bin/epiphany",
+        "args": ["https://en.wikipedia.org/"]
     },
-    <span class="org-keyword">"networks"</span>: {
-        <span class="org-keyword">"my-router"</span>: <span class="org-string">"0000000000000000000000000000000000000000000000000000000000000000"</span>,
+    "networks": {
+        "my-router": "0000000000000000000000000000000000000000000000000000000000000000",
     },
-    <span class="org-keyword">"locale"</span>: {
-        <span class="org-keyword">"timeZone"</span>: <span class="org-string">"America/New_York"</span>,
-        <span class="org-keyword">"regDom"</span>: <span class="org-string">"US"</span>,
-        <span class="org-keyword">"lang"</span>: <span class="org-string">"en_US.UTF-8"</span>
+    "locale": {
+        "timeZone": "America/New_York",
+        "regDom": "US",
+        "lang": "en_US.UTF-8"
     },
-    <span class="org-keyword">"localSystem"</span>: {
-        <span class="org-keyword">"system"</span>: <span class="org-string">"x86_64-linux"</span>,
-        <span class="org-keyword">"sshUser"</span>: <span class="org-string">"me"</span>,
-        <span class="org-keyword">"hostName"</span>: <span class="org-string">"my-laptop-host"</span>,
+    "localSystem": {
+        "system": "x86_64-linux",
+        "sshUser": "me",
+        "hostName": "my-laptop-host",
     }
 }
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -151,9 +150,8 @@ Optional.</li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-orgddeb048" class="outline-3">
-<h3 id="orgddeb048"><span class="section-number-3">1.4</span> Initial deployment</h3>
+<div id="outline-container-org3e9fd49" class="outline-3">
+<h3 id="org3e9fd49"><span class="section-number-3">1.4.</span> Initial deployment</h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 The deployment is pretty easy provided you have <a href="https://nixos.org/nix/">Nix installed</a>. Here
@@ -161,10 +159,10 @@ are some steps:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ git clone https://github.com/matthewbauer/nixiosk.git
+<pre class="src src-sh"><code>$ git clone https://github.com/matthewbauer/nixiosk.git
 $ cd nixiosk/
 $ cp nixiosk.json.sample nixiosk.json
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -178,9 +176,9 @@ If you have an SSH key setup, you can get its value with:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ cat $<span class="org-variable-name">HOME</span>/.ssh/id_rsa.pub
-<span class="org-whitespace-line">ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC050iPG8ckY/dj2O3ol20G2lTdr7ERFz4LD3R4yqoT5W0THjNFdCqavvduCIAtF1Xx/OmTISblnGKf10rYLNzDdyMMFy7tUSiC7/T37EW0s+EFGhS9yOcjCVvHYwgnGZCF4ec33toE8Htq2UKBVgtE0PMwPAyCGYhFxFLYN8J8/xnMNGqNE6iTGbK5qb4yg3rwyrKMXLNGVNsPVcMfdyk3xqUilDp4U7HHQpqX0wKrUvrBZ87LnO9z3X/QIRVQhS5GqnIjRYe4L9yxZtTjW5HdwIq1jcvZc/1Uu7bkMh3gkCwbrpmudSGpdUlyEreaHOJf3XH4psr6IMGVJvxnGiV9 mbauer@dellbook</span>
-</pre>
+<pre class="src src-sh"><code>$ cat $<span class="org-variable-name">HOME</span>/.ssh/id_rsa.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC050iPG8ckY/dj2O3ol20G2lTdr7ERFz4LD3R4yqoT5W0THjNFdCqavvduCIAtF1Xx/OmTISblnGKf10rYLNzDdyMMFy7tUSiC7/T37EW0s+EFGhS9yOcjCVvHYwgnGZCF4ec33toE8Htq2UKBVgtE0PMwPAyCGYhFxFLYN8J8/xnMNGqNE6iTGbK5qb4yg3rwyrKMXLNGVNsPVcMfdyk3xqUilDp4U7HHQpqX0wKrUvrBZ87LnO9z3X/QIRVQhS5GqnIjRYe4L9yxZtTjW5HdwIq1jcvZc/1Uu7bkMh3gkCwbrpmudSGpdUlyEreaHOJf3XH4psr6IMGVJvxnGiV9 mbauer@dellbook
+</code></pre>
 </div>
 
 <p>
@@ -188,8 +186,8 @@ which will give you a line for “authorizedKeys” like:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-json"><span class="org-keyword"><span class="org-whitespace-line">"authorizedKeys"</span></span><span class="org-whitespace-line">: [</span><span class="org-string"><span class="org-whitespace-line">"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC050iPG8ckY/dj2O3ol20G2lTdr7ERFz4LD3R4yqoT5W0THjNFdCqavvduCIAtF1Xx/OmTISblnGKf10rYLNzDdyMMFy7tUSiC7/T37EW0s+EFGhS9yOcjCVvHYwgnGZCF4ec33toE8Htq2UKBVgtE0PMwPAyCGYhFxFLYN8J8/xnMNGqNE6iTGbK5qb4yg3rwyrKMXLNGVNsPVcMfdyk3xqUilDp4U7HHQpqX0wKrUvrBZ87LnO9z3X/QIRVQhS5GqnIjRYe4L9yxZtTjW5HdwIq1jcvZc/1Uu7bkMh3gkCwbrpmudSGpdUlyEreaHOJf3XH4psr6IMGVJvxnGiV9 mbauer@dellbook"</span></span><span class="org-whitespace-line">],</span>
-</pre>
+<pre class="src src-json"><code>"authorizedKeys": ["ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC050iPG8ckY/dj2O3ol20G2lTdr7ERFz4LD3R4yqoT5W0THjNFdCqavvduCIAtF1Xx/OmTISblnGKf10rYLNzDdyMMFy7tUSiC7/T37EW0s+EFGhS9yOcjCVvHYwgnGZCF4ec33toE8Htq2UKBVgtE0PMwPAyCGYhFxFLYN8J8/xnMNGqNE6iTGbK5qb4yg3rwyrKMXLNGVNsPVcMfdyk3xqUilDp4U7HHQpqX0wKrUvrBZ87LnO9z3X/QIRVQhS5GqnIjRYe4L9yxZtTjW5HdwIq1jcvZc/1Uu7bkMh3gkCwbrpmudSGpdUlyEreaHOJf3XH4psr6IMGVJvxnGiV9 mbauer@dellbook"],
+</code></pre>
 </div>
 
 <p>
@@ -197,13 +195,13 @@ and you can get a PSK value for your WiFi network with:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix run nixpkgs.wpa_supplicant -c wpa_passphrase my-network
+<pre class="src src-sh"><code>$ nix run nixpkgs.wpa_supplicant -c wpa_passphrase my-network
 <span class="org-variable-name">network</span>={
         <span class="org-variable-name">ssid</span>=<span class="org-string">"my-network"</span>
         <span class="org-comment-delimiter">#</span><span class="org-comment">psk="abcdefgh"</span>
         <span class="org-variable-name">psk</span>=17e76a6490ac112dbeba996caa7cd1387c6ebf6ce721ef704f92b681bb2e9000
 }
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -211,10 +209,10 @@ so your .json file looks like:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-json"><span class="org-keyword">"networks"</span>: {
-  <span class="org-keyword">"my-network"</span>: <span class="org-string">"17e76a6490ac112dbeba996caa7cd1387c6ebf6ce721ef704f92b681bb2e9000"</span>,
+<pre class="src src-json"><code>"networks": {
+  "my-network": "17e76a6490ac112dbeba996caa7cd1387c6ebf6ce721ef704f92b681bb2e9000",
 },
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -223,8 +221,8 @@ you can deploy to it with:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ ./deploy.sh /dev/mmcblk0
-</pre>
+<pre class="src src-sh"><code>$ ./deploy.sh /dev/mmcblk0
+</code></pre>
 </div>
 
 <p>
@@ -238,9 +236,8 @@ en.wikipedia.org.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgefabaf8" class="outline-3">
-<h3 id="orgefabaf8"><span class="section-number-3">1.5</span> Redeployments</h3>
+<div id="outline-container-orgcf0a1ff" class="outline-3">
+<h3 id="orgcf0a1ff"><span class="section-number-3">1.5.</span> Redeployments</h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 You can pretty easily make changes to a running system given you have
@@ -248,9 +245,9 @@ SSH access. This is as easy as cloning the running config:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ git clone ssh://root@nixiosk.local/etc/nixos/configuration.git nixiosk-configuration
+<pre class="src src-sh"><code>$ git clone ssh://root@nixiosk.local/etc/nixos/configuration.git nixiosk-configuration
 $ cd nixiosk-configuration
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -259,10 +256,10 @@ run ‘git push’ to redeploy.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ git add .
+<pre class="src src-sh"><code>$ git add .
 $ git commit
 $ git push
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -280,9 +277,8 @@ setup remote builders. This is <a href="https://github.com/matthewbauer/nixiosk#
 </div>
 </div>
 </div>
-
-<div id="outline-container-org6df267f" class="outline-2">
-<h2 id="org6df267f"><span class="section-number-2">2</span> Technology</h2>
+<div id="outline-container-orge9d4e95" class="outline-2">
+<h2 id="orge9d4e95"><span class="section-number-2">2.</span> Technology</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Here are some of the pieces that make the Kiosk system possible:
@@ -316,9 +312,8 @@ device’s immediate network.</li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-org6777f70" class="outline-2">
-<h2 id="org6777f70"><span class="section-number-2">3</span> Project</h2>
+<div id="outline-container-orgfe034b2" class="outline-2">
+<h2 id="orgfe034b2"><span class="section-number-2">3.</span> Project</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 You can try it out right now if you have an Raspberry Pi system. Other
@@ -328,7 +323,7 @@ and issues and pull requests are welcomed.
 </p>
 </div>
 </div>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

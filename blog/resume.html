@@ -5,16 +5,18 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Reproducible résumés</title>
+<meta property="og:title" content="Reproducible résumés">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/resume.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">12 Nov 2017</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/resume.html">Reproducible résumés</a></h1>
+<div class="post-date">13 Nov 2017</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/resume.html">Reproducible résumés</a></h1>
 <p>
 Recently, ‘reproducible’ papers have appeared in Academia. The idea is to make
 all of a paper’s data and code openly available so that readers can reproduce
@@ -39,9 +41,8 @@ With some minor adjustments you can use it to generate your own.
 At the end of this guide, you should have all of the information needed produce
 a PDF version of your résume.
 </p>
-
-<div id="outline-container-orga72a9a0" class="outline-2">
-<h2 id="orga72a9a0"><span class="section-number-2">1</span> The Résumé</h2>
+<div id="outline-container-orgefd2da4" class="outline-2">
+<h2 id="orgefd2da4"><span class="section-number-2">1.</span> The Résumé</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 LaTeX makes it very easy to generate Résumés. It provides extremely powerful
@@ -57,9 +58,8 @@ specified with <code>{</code> and <code>}</code>. LaTeX is made up a series of p
 these commands and do most of the work of typography automatically.
 </p>
 </div>
-
-<div id="outline-container-orgb3307f4" class="outline-3">
-<h3 id="orgb3307f4"><span class="section-number-3">1.1</span> Document class</h3>
+<div id="outline-container-orgc3d4b23" class="outline-3">
+<h3 id="orgc3d4b23"><span class="section-number-3">1.1.</span> Document class</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Every LaTeX document has a document class. Think of it like the CSS to the
@@ -77,9 +77,8 @@ it in this blog post (but it’s still in the <a href="./README.html">./README.h
 </p>
 </div>
 </div>
-
-<div id="outline-container-org33bfff3" class="outline-3">
-<h3 id="org33bfff3"><span class="section-number-3">1.2</span> Header</h3>
+<div id="outline-container-orgccdd26b" class="outline-3">
+<h3 id="orgccdd26b"><span class="section-number-3">1.2.</span> Header</h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Every LaTeX document has a document class. For this document, I will use a
@@ -87,8 +86,8 @@ custom <b>resume</b> class.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\documentclass</span></span>[<span class="org-variable-name">11pt</span>]{<span class="org-function-name">resume</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\documentclass</span>[11pt]{<span class="org-builtin">resume</span>}
+</code></pre>
 </div>
 
 <p>
@@ -108,12 +107,12 @@ My personal info follows,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\name</span>{Matthew}{Bauer}
-<span class="org-font-latex-sedate"><span class="org-keyword">\address</span></span>{<span class="org-type">10118 GARNETT ST, OVERLAND PARK KS 66214</span>}
-<span class="org-font-latex-sedate">\mobile</span>{(913) 671 0636}
-<span class="org-font-latex-sedate">\email</span>{mjbauer95@gmail.com}
-<span class="org-font-latex-sedate">\homepage</span>{www.matthewbauer.us}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\name</span>{Matthew}{Bauer}
+<span class="org-keyword">\address</span>{10118 GARNETT ST, OVERLAND PARK KS 66214}
+<span class="org-keyword">\mobile</span>{(913) 671 0636}
+<span class="org-keyword">\email</span>{mjbauer95@gmail.com}
+<span class="org-keyword">\homepage</span>{www.matthewbauer.us}
+</code></pre>
 </div>
 
 <p>
@@ -122,10 +121,10 @@ will setup the basic template.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">document</span>}
+<pre class="src src-latex"><code><span class="org-keyword">\begin</span>{<span class="org-function-name">document</span>}
 
-<span class="org-font-latex-sedate">\makecvheader</span>[C]
-</pre>
+<span class="org-keyword">\makecvheader</span>[C]
+</code></pre>
 </div>
 
 <p>
@@ -133,9 +132,8 @@ Everything that follows is my own résume, but the ideas should be fairly self-e
 </p>
 </div>
 </div>
-
-<div id="outline-container-org4c1d356" class="outline-3">
-<h3 id="org4c1d356"><span class="section-number-3">1.3</span> Education</h3>
+<div id="outline-container-orga9ad1b5" class="outline-3">
+<h3 id="orga9ad1b5"><span class="section-number-3">1.3.</span> Education</h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 This LaTeX class defines <code>\cvsection</code> to separate sections of the résumé by a
@@ -148,10 +146,10 @@ I start my résume with the ‘Eduction’ section.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cvsection</span>{Education}
+<pre class="src src-latex"><code><span class="org-keyword">\cvsection</span>{Education}
 
-<span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cventries</span>}
-</pre>
+<span class="org-keyword">\begin</span>{<span class="org-function-name">cventries</span>}
+</code></pre>
 </div>
 
 <p>
@@ -159,19 +157,19 @@ Each <code>cvsection</code> is composed of multiple <code>cventries</code>.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cventry</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cventry</span>
   {University of Kansas}
   {Lawrence, KS, USA}
   {B.S. in Computer Science}
   {Aug. 2015 &#8211; Exp. Dec. 2018}
   {
-    <span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cvitems</span>}
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Participated in ACM and hackathon competitions }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Coursework includes Software Engineering, Programming Languages,
+    <span class="org-keyword">\begin</span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\item</span> { Participated in ACM and hackathon competitions }
+    <span class="org-keyword">\item</span> { Coursework includes Software Engineering, Programming Languages,
         and Communication Networks }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\end</span>{<span class="org-function-name">cvitems</span>}
   }
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -247,8 +245,8 @@ For me, they correspond to,
 </table>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cventries</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\end</span>{<span class="org-function-name">cventries</span>}
+</code></pre>
 </div>
 
 <p>
@@ -257,73 +255,72 @@ the Education section.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org24e3b80" class="outline-3">
-<h3 id="org24e3b80"><span class="section-number-3">1.4</span> Work Experience</h3>
+<div id="outline-container-orga85dad2" class="outline-3">
+<h3 id="orga85dad2"><span class="section-number-3">1.4.</span> Work Experience</h3>
 <div class="outline-text-3" id="text-1-4">
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cvsection</span>{Work Experience}
+<pre class="src src-latex"><code><span class="org-keyword">\cvsection</span>{Work Experience}
 
-<span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cventries</span>}
-</pre>
+<span class="org-keyword">\begin</span>{<span class="org-function-name">cventries</span>}
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cventry</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cventry</span>
   {Amazon.com, Inc.}
   {Seattle, WA, USA}
   {SDE Intern}
   {Summer 2017}
   {
-    <span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cvitems</span>}
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Worked on Mobile Identity team which manages the login screens for
+    <span class="org-keyword">\begin</span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\item</span> { Worked on Mobile Identity team which manages the login screens for
             Amazon apps }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Project made it easier for teams to register new devices through
+    <span class="org-keyword">\item</span> { Project made it easier for teams to register new devices through
             Identity Services }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Used Agile development principles in design and development of
+    <span class="org-keyword">\item</span> { Used Agile development principles in design and development of
             project }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\end</span>{<span class="org-function-name">cvitems</span>}
   }
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cventry</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cventry</span>
   {Lexmark Enterprise Software}
   {Lenexa, KS, USA}
   {Software Engineer Intern}
   {Summer 2015, Summer 2016}
   {
-    <span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cvitems</span>}
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Worked on the Client Architecture team which builds the JavaScript
+    <span class="org-keyword">\begin</span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\item</span> { Worked on the Client Architecture team which builds the JavaScript
         web framework which other teams use to build enterprise solutions }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Participated in high level design decision conversations }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Project moved the web framework away from in-house solutions to
+    <span class="org-keyword">\item</span> { Participated in high level design decision conversations }
+    <span class="org-keyword">\item</span> { Project moved the web framework away from in-house solutions to
         better maintained open source projects while preserving legacy
         compatibility }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Asked to return after impressive first year }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\item</span> { Asked to return after impressive first year }
+    <span class="org-keyword">\end</span>{<span class="org-function-name">cvitems</span>}
   }
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cventry</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cventry</span>
   {Together+Clinic}
   {Lincoln, NE, USA}
   {Design Studio Intern}
   {Spring 2015}
   {
-    <span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cvitems</span>}
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Startup building web app to let doctors track patients recovering
+    <span class="org-keyword">\begin</span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\item</span> { Startup building web app to let doctors track patients recovering
         from surgery without frequent checkup visits }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { The web interface is used by both patients to record progress and
+    <span class="org-keyword">\item</span> { The web interface is used by both patients to record progress and
         doctors to track progress }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\item</span></span> { Team used Scrum development principles for quick response and user
+    <span class="org-keyword">\item</span> { Team used Scrum development principles for quick response and user
         focused design }
-    <span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cvitems</span>}
+    <span class="org-keyword">\end</span>{<span class="org-function-name">cvitems</span>}
   }
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -331,52 +328,50 @@ Here we end <code>cventries</code>.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cventries</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\end</span>{<span class="org-function-name">cventries</span>}
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org8014653" class="outline-3">
-<h3 id="org8014653"><span class="section-number-3">1.5</span> Honors &amp; Awards</h3>
+<div id="outline-container-org7528cd4" class="outline-3">
+<h3 id="org7528cd4"><span class="section-number-3">1.5.</span> Honors &amp; Awards</h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 Again we must define a new section, this time for honors and awards.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cvsection</span>{Honors \&amp; Awards}
-<span class="org-font-latex-sedate"><span class="org-keyword">\begin</span></span>{<span class="org-function-name">cvhonors</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\cvsection</span>{Honors <span class="org-keyword">\&amp;</span> Awards}
+<span class="org-keyword">\begin</span>{<span class="org-function-name">cvhonors</span>}
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cvhonor</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cvhonor</span>
 {3rd Place}
 {JayHacks Hackathon}
 {Lawrence, KS, USA}
 {2017}
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\cvhonor</span>
+<pre class="src src-latex"><code><span class="org-keyword">\cvhonor</span>
 {Grand Prize}
 {Google Code-in}
 {Mountain View, CA, USA}
 {2013}
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">cvhonors</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\end</span>{<span class="org-function-name">cvhonors</span>}
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgda3c276" class="outline-3">
-<h3 id="orgda3c276"><span class="section-number-3">1.6</span> Footer</h3>
+<div id="outline-container-org7e59538" class="outline-3">
+<h3 id="org7e59538"><span class="section-number-3">1.6.</span> Footer</h3>
 <div class="outline-text-3" id="text-1-6">
 <p>
 The <code>makecvfooter</code> command gives a nice footer that will be put at the bottom
@@ -386,23 +381,22 @@ we misplace a page while printing.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate">\makecvfooter</span>
+<pre class="src src-latex"><code><span class="org-keyword">\makecvfooter</span>
 {BAUER}
-{<span class="org-font-latex-sedate">\thepage</span>}
-{<span class="org-font-latex-sedate"><span class="org-keyword">\pageref</span></span>{<span class="org-constant">LastPage</span>}}
-</pre>
+{<span class="org-keyword">\thepage</span>}
+{<span class="org-keyword">\pageref</span>{<span class="org-constant">LastPage</span>}}
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-latex"><span class="org-font-latex-sedate"><span class="org-keyword">\end</span></span>{<span class="org-function-name">document</span>}
-</pre>
+<pre class="src src-latex"><code><span class="org-keyword">\end</span>{<span class="org-function-name">document</span>}
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org7aabb4f" class="outline-2">
-<h2 id="org7aabb4f"><span class="section-number-2">2</span> Building it</h2>
+<div id="outline-container-orgc831b7f" class="outline-2">
+<h2 id="orgc831b7f"><span class="section-number-2">2.</span> Building it</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Nix makes it possible to make this Résumé truly reproducible. Nix is a purely
@@ -417,18 +411,17 @@ simple steps to get Nix working,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">curl https://nixos.org/nix/install | sh
-</pre>
+<pre class="src src-sh"><code>curl https://nixos.org/nix/install | sh
+</code></pre>
 </div>
 
 <p>
-More information on Nix is available from the <a href="https://nixos.org/nix/">Nix homepage</a>. On <a href="#orgbfc5400">the next page</a>, I’ll explain
+More information on Nix is available from the <a href="https://nixos.org/nix/">Nix homepage</a>. On <a href="#orgcede8c6">the next page</a>, I’ll explain
 how build this résumé using Nix.
 </p>
 </div>
-
-<div id="outline-container-orgbfc5400" class="outline-3">
-<h3 id="orgbfc5400"><span class="section-number-3">2.1</span> <code>resume.nix</code></h3>
+<div id="outline-container-orgcede8c6" class="outline-3">
+<h3 id="orgcede8c6"><span class="section-number-3">2.1.</span> <code>resume.nix</code></h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 To start, we’ll this need to pull in Nixpkgs. Nixpkgs provides a set of
@@ -437,8 +430,8 @@ optional argument if we ever want to work with multiple package set versions.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix">{nixpkgs ? <span class="org-nix-constant">&lt;nixpkgs&gt;</span>}: <span class="org-nix-keyword">with</span> <span class="org-nix-builtin">import</span> nixpkgs {};
-</pre>
+<pre class="src src-nix"><code>{nixpkgs ? <span class="org-nix-constant">&lt;nixpkgs&gt;</span>}: <span class="org-nix-keyword">with</span> <span class="org-nix-builtin">import</span> nixpkgs {};
+</code></pre>
 </div>
 
 <p>
@@ -452,8 +445,8 @@ updated with,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix-channel --update
-</pre>
+<pre class="src src-sh"><code>nix-channel --update
+</code></pre>
 </div>
 
 <p>
@@ -467,10 +460,10 @@ derivation has its own store path so we can reference it through
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix">stdenv.mkDerivation {
+<pre class="src src-nix"><code>stdenv.mkDerivation {
   <span class="org-nix-attribute">name</span> = <span class="org-string">"resume"</span>;
   <span class="org-nix-attribute">src</span> = <span class="org-nix-constant">./.</span>;
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -479,7 +472,7 @@ directory as source.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">buildInputs</span> = [
+<pre class="src src-nix"><code><span class="org-nix-attribute">buildInputs</span> = [
   (texlive.combine {
     <span class="org-nix-keyword">inherit</span> (texlive) scheme-basic xetex xetex-def setspace fontspec
                       chktex enumitem xifthen ifmtarg filehook
@@ -490,7 +483,7 @@ directory as source.
                       collection-fontsrecommended;
   })
 ];
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -510,10 +503,10 @@ are using within LaTeX, but nothing seems to exist to do this.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">buildPhase</span> = <span class="org-string">''</span>
+<pre class="src src-nix"><code><span class="org-nix-attribute">buildPhase</span> = <span class="org-string">''</span>
 <span class="org-string">  xelatex -file-line-error -interaction=nonstopmode resume.tex</span>
 <span class="org-string">''</span>;
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -524,10 +517,10 @@ debug <code>xelatex</code> when something goes wrong and makes sure we don’t g
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">installPhase</span> = <span class="org-string">''</span>
+<pre class="src src-nix"><code><span class="org-nix-attribute">installPhase</span> = <span class="org-string">''</span>
 <span class="org-string">  cp resume.pdf $out</span>
 <span class="org-string">''</span>;
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -535,14 +528,13 @@ Finally, we copy this résumé to <code>$out</code> where the derivation will li
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix">}
-</pre>
+<pre class="src src-nix"><code>}
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org058c0d0" class="outline-3">
-<h3 id="org058c0d0"><span class="section-number-3">2.2</span> Running the build</h3>
+<div id="outline-container-org9514672" class="outline-3">
+<h3 id="org9514672"><span class="section-number-3">2.2.</span> Running the build</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 This entire document is built with ~org-mode~’s Babel engine. This means that
@@ -551,9 +543,9 @@ this, first we must clone this repository (if you haven’t already).
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">git clone https://github.com/matthewbauer/resume
+<pre class="src src-sh"><code>git clone https://github.com/matthewbauer/resume
 <span class="org-builtin">cd</span> resume
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -562,8 +554,8 @@ in Babel lingo). Run this now, if you haven’t already,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">emacs README.org
-</pre>
+<pre class="src src-sh"><code>emacs README.org
+</code></pre>
 </div>
 
 <p>
@@ -574,15 +566,14 @@ with,
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix-build resume.nix
-</pre>
+<pre class="src src-sh"><code>nix-build resume.nix
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org67bca47" class="outline-2">
-<h2 id="org67bca47"><span class="section-number-2">3</span> Automating it</h2>
+<div id="outline-container-orgcb58d04" class="outline-2">
+<h2 id="orgcb58d04"><span class="section-number-2">3.</span> Automating it</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Sadly, Nix does not understand raw Org mode (yet). We need a bootstrap to
@@ -594,18 +585,18 @@ Alternatively, I’ve provided a pregenerated file at <a href="./default.nix">./
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix">{nixpkgs ? <span class="org-nix-constant">&lt;nixpkgs&gt;</span>}: <span class="org-nix-keyword">with</span> <span class="org-nix-builtin">import</span> nixpkgs {};
+<pre class="src src-nix"><code>{nixpkgs ? <span class="org-nix-constant">&lt;nixpkgs&gt;</span>}: <span class="org-nix-keyword">with</span> <span class="org-nix-builtin">import</span> nixpkgs {};
 <span class="org-nix-keyword">let</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
-Again, we’re be defining a function. Now, we will be using the let&#x2026;in
+Again, we’re be defining a function. Now, we will be using the let&hellip;in
 syntax to define a derivation to use.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-attribute">README</span> = stdenv.mkDerivation {
+<pre class="src src-nix"><code><span class="org-nix-attribute">README</span> = stdenv.mkDerivation {
   <span class="org-nix-attribute">name</span> = <span class="org-string">"README"</span>;
   <span class="org-nix-attribute">unpackPhase</span> = <span class="org-string">"true"</span>;
   <span class="org-nix-attribute">buildInputs</span> = [ emacs ];
@@ -618,7 +609,7 @@ syntax to define a derivation to use.
 <span class="org-string">    cp resume.nix default.nix</span>
 <span class="org-string">  ''</span>;
 };
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -643,8 +634,8 @@ generated files.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-keyword">in</span> <span class="org-nix-builtin">import</span> README {<span class="org-nix-keyword">inherit</span> nixpkgs;}
-</pre>
+<pre class="src src-nix"><code><span class="org-nix-keyword">in</span> <span class="org-nix-builtin">import</span> README {<span class="org-nix-keyword">inherit</span> nixpkgs;}
+</code></pre>
 </div>
 
 <p>
@@ -660,25 +651,24 @@ Now, we can finally build the Résumé! To do this, we just need to run
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">nix-build
-</pre>
+<pre class="src src-sh"><code>nix-build
+</code></pre>
 </div>
 
 <p>
 Look at <code>./result</code> and it will be PDF file you can open.
 </p>
 </div>
-
-<div id="outline-container-org91f86b9" class="outline-3">
-<h3 id="org91f86b9"><span class="section-number-3">3.1</span> Continous Integration</h3>
+<div id="outline-container-orga02fc93" class="outline-3">
+<h3 id="orga02fc93"><span class="section-number-3">3.1.</span> Continous Integration</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Travis makes it easy to run continuous integration on our résumé.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">language</span>: nix
-</pre>
+<pre class="src src-yaml"><code>language: nix
+</code></pre>
 </div>
 
 <p>
@@ -688,8 +678,8 @@ machine and accross different versions.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">script</span>: nix-build --arg nixpkgs <span class="org-string">"builtins.fetchTarball \"$NIXPKGS\""</span>
-</pre>
+<pre class="src src-yaml"><code>script: nix-build --arg nixpkgs "builtins.fetchTarball \"$NIXPKGS\""
+</code></pre>
 </div>
 
 <p>
@@ -704,10 +694,10 @@ not support any BSDs.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">os</span>:
+<pre class="src src-yaml"><code>os:
   - linux
   - osx
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -723,12 +713,12 @@ the most recent channels below.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">env</span>:
+<pre class="src src-yaml"><code>env:
   - NIXPKGS=nixos.org/channels/nixos-17.09/nixexprs.tar.xz
   - NIXPKGS=nixos.org/channels/nixpkgs-17.09-darwin/nixexprs.tar.xz
   - NIXPKGS=nixos.org/channels/nixos-unstable/nixexprs.tar.xz
   - NIXPKGS=nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -738,8 +728,8 @@ these to get a working matrix.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">matrix</span>:
-</pre>
+<pre class="src src-yaml"><code>matrix:
+</code></pre>
 </div>
 
 <p>
@@ -748,14 +738,14 @@ Darwin channel on Linux or a NixOS channel on macOS.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">exclude</span>:
-  - <span class="org-variable-name">os</span>: linux
-    <span class="org-variable-name">env</span>: NIXPKGS=nixos.org/channels/nixpkgs-17.09-darwin/nixexprs.tar.xz
-  - <span class="org-variable-name">os</span>: osx
-    <span class="org-variable-name">env</span>: NIXPKGS=nixos.org/channels/nixos-17.09/nixexprs.tar.xz
-  - <span class="org-variable-name">os</span>: osx
-    <span class="org-variable-name">env</span>: NIXPKGS=nixos.org/channels/nixos-unstable/nixexprs.tar.xz
-</pre>
+<pre class="src src-yaml"><code>exclude:
+  - os: linux
+    env: NIXPKGS=nixos.org/channels/nixpkgs-17.09-darwin/nixexprs.tar.xz
+  - os: osx
+    env: NIXPKGS=nixos.org/channels/nixos-17.09/nixexprs.tar.xz
+  - os: osx
+    env: NIXPKGS=nixos.org/channels/nixos-unstable/nixexprs.tar.xz
+</code></pre>
 </div>
 
 <p>
@@ -764,10 +754,10 @@ to always work.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span class="org-variable-name">allow_failures</span>:
-  - <span class="org-variable-name">env</span>: NIXPKGS=nixos.org/channels/nixos-unstable/nixexprs.tar.xz
-  - <span class="org-variable-name">env</span>: NIXPKGS=nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz
-</pre>
+<pre class="src src-yaml"><code>allow_failures:
+  - env: NIXPKGS=nixos.org/channels/nixos-unstable/nixexprs.tar.xz
+  - env: NIXPKGS=nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz
+</code></pre>
 </div>
 
 <p>
@@ -783,9 +773,8 @@ set this up yourself but alternatively you can look at <a href="https://travis-c
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgead76ea" class="outline-2">
-<h2 id="orgead76ea"><span class="section-number-2">4</span> Conclusion</h2>
+<div id="outline-container-orgc3c48a5" class="outline-2">
+<h2 id="orgc3c48a5"><span class="section-number-2">4.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 More information on reproducible research is available at <a href="https://reproducibleresearch.net">Reproducible
@@ -812,7 +801,7 @@ you can email me at <a href="mailto:mjbauer95@gmail.com">mjbauer95@gmail.com</a>
 </p>
 </div>
 </div>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

@@ -5,16 +5,18 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>nix-buffer: nix-shell in Emacs</title>
+<meta property="og:title" content="nix-buffer: nix-shell in Emacs">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/nix-buffer.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">10 Feb 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nix-buffer.html">nix-buffer: nix-shell in Emacs</a></h1>
+<div class="post-date">11 Feb 2018</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nix-buffer.html">nix-buffer: nix-shell in Emacs</a></h1>
 <p>
 Shea Levy has a wonderful package out for users of Nix and Emacs. It’s
 called <a href="https://github.com/shlevy/nix-buffer">nix-buffer</a> and it greatly improves working on Nix stuff in
@@ -33,9 +35,9 @@ To setup, just create <code>dir-locals.nix</code> that looks like this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-nix"><span class="org-nix-keyword">let</span> <span class="org-nix-attribute">pkgs</span> = <span class="org-nix-builtin">import</span> <span class="org-nix-constant">&lt;nixpkgs&gt;</span> {};
-<span class="org-nix-keyword">in</span> with pkgs; nixBufferBuilders.withPackages [ &#8230; ]
-</pre>
+<pre class="src src-nix"><code><span class="org-nix-keyword">let</span> <span class="org-nix-attribute">pkgs</span> = <span class="org-nix-builtin">import</span> <span class="org-nix-constant">&lt;nixpkgs&gt;</span> {};
+<span class="org-nix-keyword">in</span> <span class="org-nix-keyword">with</span> pkgs; nixBufferBuilders.withPackages [ &#8230; ]
+</code></pre>
 </div>
 
 <p>
@@ -49,7 +51,7 @@ There’s lot of future extensions for this. Ideally we could skip and
 the <code>dir-locals.nix</code> configuration and automatically detect what
 dependencies you need based on your <code>default.nix</code> file.
 </p>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

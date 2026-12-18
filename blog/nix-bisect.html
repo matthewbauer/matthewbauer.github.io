@@ -5,16 +5,18 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>How to bisect issues in NixOS and Nixpkgs</title>
+<meta property="og:title" content="How to bisect issues in NixOS and Nixpkgs">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/nix-bisect.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
-<div class="post-date">13 May 2019</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nix-bisect.html">How to bisect issues in NixOS and Nixpkgs</a></h1>
+<div class="post-date">14 May 2019</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nix-bisect.html">How to bisect issues in NixOS and Nixpkgs</a></h1>
 <p>
 When running updates on any system, it’s fairly common for issues to
 arise. It’s inevitable that any changes to your system are going to
@@ -43,9 +45,8 @@ track down which commit broke your system. I want to help users get
 better at tracking down what commit caused there issues. First, we
 need to go over how
 </p>
-
-<div id="outline-container-org1f3f3db" class="outline-2">
-<h2 id="org1f3f3db"><span class="section-number-2">1</span> Git bisect commands</h2>
+<div id="outline-container-org5dc315d" class="outline-2">
+<h2 id="org5dc315d"><span class="section-number-2">1.</span> Git bisect commands</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Git bisect is an extremely powerful tool. It’s also not as well known
@@ -71,9 +72,8 @@ between commits.
 There are five commands you need to know to use <code>git bisect</code>.
 </p>
 </div>
-
-<div id="outline-container-org418bcdc" class="outline-3">
-<h3 id="org418bcdc"><span class="section-number-3">1.1</span> <code>git bisect start &lt;good&gt; &lt;bad&gt;</code></h3>
+<div id="outline-container-org52aa1d0" class="outline-3">
+<h3 id="org52aa1d0"><span class="section-number-3">1.1.</span> <code>git bisect start &lt;good&gt; &lt;bad&gt;</code></h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 This tells Git to enter bisect mode. It expects two arguments
@@ -81,13 +81,12 @@ This tells Git to enter bisect mode. It expects two arguments
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgefeba57" class="outline-2">
-<h2 id="orgefeba57"><span class="section-number-2">2</span> Example</h2>
+<div id="outline-container-orgce87fe3" class="outline-2">
+<h2 id="orgce87fe3"><span class="section-number-2">2.</span> Example</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org74d9ac0" class="outline-3">
-<h3 id="org74d9ac0"><span class="section-number-3">2.1</span> Finding last good commit</h3>
+<div id="outline-container-org040c1b7" class="outline-3">
+<h3 id="org040c1b7"><span class="section-number-3">2.1.</span> Finding last good commit</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Each NixOS generation has a Git commit associated with it. You can
@@ -99,9 +98,9 @@ collected):
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">sudo nix-env --list-generations --profile
+<pre class="src src-sh"><code>sudo nix-env --list-generations --profile
 /nix/var/nix/profiles/per-user/root/channels
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -109,11 +108,11 @@ The output looks like this:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-text">33   2019-05-06 12:57:00   
+<pre class="src src-text"><code>33   2019-05-06 12:57:00   
 34   2019-05-12 16:31:21   
 35   2019-05-12 16:44:43   
 36   2019-05-13 11:12:12   (current)
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -121,8 +120,8 @@ You can then find the commit of generation 34 with:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">cat /nix/var/nix/profiles/per-user/root/channels-35-link/nixos/.git-revision
-</pre>
+<pre class="src src-sh"><code>cat /nix/var/nix/profiles/per-user/root/channels-35-link/nixos/.git-revision
+</code></pre>
 </div>
 
 <p>
@@ -130,27 +129,27 @@ Combining these into a shell script:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-whitespace-line">cat /nix/var/nix/profiles/per-user/root/channels-$(sudo nix-env --list-generations --profile /nix/var/nix/profiles/per-user/root/channels | tail -n2 | head -n1 | awk </span><span class="org-string"><span class="org-whitespace-line">'{print $1}'</span></span><span class="org-whitespace-line">)-link/nixos/.git-revision</span>
-</pre>
+<pre class="src src-sh"><code>cat /nix/var/nix/profiles/per-user/root/channels-$(sudo nix-env --list-generations --profile /nix/var/nix/profiles/per-user/root/channels | tail -n2 | head -n1 | awk <span class="org-string">'{print $1}'</span>)-link/nixos/.git-revision
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org2b9ec05" class="outline-3">
-<h3 id="org2b9ec05"><span class="section-number-3">2.2</span> Final script</h3>
+<div id="outline-container-org9183893" class="outline-3">
+<h3 id="org9183893"><span class="section-number-3">2.2.</span> Final script</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 This is the script I used to find this:
 </p>
 
-<pre class="example">
-git bisect start
+<div class="org-src-container">
+<pre class="src src-nil"><code>git bisect start
 git bisect bad 190727db4ea
 git bisect good acbdaa5
 git bisect run sh -c '
   ...
 '
-</pre>
+</code></pre>
+</div>
 
 <p>
 It takes a little while to run but ends up finding the correct commit
@@ -159,7 +158,7 @@ that broke this!
 </div>
 </div>
 </div>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>

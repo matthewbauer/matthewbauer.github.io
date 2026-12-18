@@ -5,14 +5,16 @@
 <link rel="alternate"
       type="application/rss+xml"
       href="https://matthewbauer.us/blog/feed.xml"
-      title="RSS feed for https://matthewbauer.us/blog/"/>
+      title="RSS feed for https://matthewbauer.us/blog/">
 <title>Nix and Org</title>
+<meta property="og:title" content="Nix and Org">
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://matthewbauer.us/blog/nix-and-org.html">
   <meta name="author" content="Matthew Bauer">
   <meta name="viewport" content="initial-scale=1,width=device-width,minimum-scale=1">
   <link rel="stylesheet" href="../style.css"></head>
 <body>
-<div id="preamble" class="status">
-<h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
+<div id="preamble" class="status"><h1>♟<a class="name" href="..">Matthew Bauer</a> ◌ <a href=".">Blog</a> ◌ <a class="name" href="feed.xml">RSS</a></h1></div>
 <div id="content">
 <div class="post-date">15 Oct 2017</div><h1 class="post-title"><a href="https://matthewbauer.us/blog/nix-and-org.html">Nix and Org</a></h1>
 <p>
@@ -47,12 +49,12 @@ can save it at any time with <code>C‑x C‑s</code>.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org"><span class="org-org-document-info-keyword">#+title:</span> <span class="org-org-document-title">Org Demo</span>
+<pre class="src src-org"><code><span class="org-org-document-info-keyword">#+title:</span> <span class="org-org-document-title">Org Demo</span>
 <span class="org-org-document-info-keyword">#+date:</span> <span class="org-org-document-info">&lt;2017-10-15 Sun&gt;</span>
 
 This is just a plain-text document. Keep this document open because we&#8217;ll be
 editing this file throughout the tutorial.
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -71,8 +73,8 @@ both Linux and macOS machines. It is fairly easy to setup, provided you have
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ curl https://nixos.org/nix/install | sh
-</pre>
+<pre class="src src-sh"><code>$ curl https://nixos.org/nix/install | sh
+</code></pre>
 </div>
 
 <p>
@@ -81,9 +83,9 @@ Once Nix has been installed, we can go back to Emacs and start writing to
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">
+<pre class="src src-org"><code>
 This Org file builds the Nix expression for &#8216;Hello World&#8217;.
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -94,10 +96,10 @@ will write (tangle) the code to.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">
+<pre class="src src-org"><code>
 #+begin_src nix :tangle hello.nix
-<span class="org-italic">/* Nix code goes here */</span>
-</pre>
+<span class="org-italic">* Nix code goes here *</span>
+</code></pre>
 </div>
 
 <p>
@@ -111,8 +113,8 @@ between <code>{</code> and <code>}</code>. We’ll need <code>stdenv</code> (Nix
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">{ stdenv, fetchurl }:
-</pre>
+<pre class="src src-org"><code>{ stdenv, fetchurl }:
+</code></pre>
 </div>
 
 <p>
@@ -124,8 +126,8 @@ meaning our args might need to reference each other.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">stdenv.mkDerivation rec {
-</pre>
+<pre class="src src-org"><code>stdenv.mkDerivation rec {
+</code></pre>
 </div>
 
 <p>
@@ -133,8 +135,8 @@ Let’s give this derivation a name.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">name = "hello-2.10";
-</pre>
+<pre class="src src-org"><code>name = "hello-2.10";
+</code></pre>
 </div>
 
 <p>
@@ -142,13 +144,13 @@ Then provide a source using fetchurl.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">  src = fetchurl {
+<pre class="src src-org"><code>  src = fetchurl {
     url = "mirror://gnu/hello/${name}.tar.gz";
     sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
   };
 }
 <span class="org-org-meta-line">#+end_src</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -164,7 +166,7 @@ package using the <code>stdenv</code> and <code>fetchurl</code> defined in <a hr
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">
+<pre class="src src-org"><code>
 <span class="org-org-block-begin-line">#+begin_src nix :tangle bootstrap.nix</span>
 <span class="org-org-block">{ nixpkgs ? </span><span class="org-org-block"><span class="org-nix-constant">&lt;nixpkgs&gt;</span></span><span class="org-org-block"> }:</span>
 
@@ -172,7 +174,7 @@ package using the <code>stdenv</code> and <code>fetchurl</code> defined in <a hr
 
 <span class="org-org-block">callPackage </span><span class="org-org-block"><span class="org-nix-constant">./hello.nix</span></span><span class="org-org-block"> {}</span>
 <span class="org-org-block-end-line">#+end_src</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -183,11 +185,11 @@ the current directory. Open up a terminal and we can build Hello World.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix-build
+<pre class="src src-sh"><code>$ nix-build
 /nix/store/&#8230;-hello-2.10
 $ ./result/bin/hello
 Hello World!
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -211,7 +213,7 @@ Org’s tangler.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-org">
+<pre class="src src-org"><code>
 <span class="org-org-block-begin-line">#+begin_src nix :tangle default.nix</span>
 <span class="org-org-block">{ nixpkgs ? </span><span class="org-org-block"><span class="org-nix-constant">&lt;nixpkgs&gt;</span></span><span class="org-org-block"> }:</span>
 
@@ -228,7 +230,7 @@ Org’s tangler.
 <span class="org-org-block"><span class="org-string">  ''</span></span>
 <span class="org-org-block">) { </span><span class="org-org-block"><span class="org-nix-keyword">inherit</span></span><span class="org-org-block"> nixpkgs; }</span>
 <span class="org-org-block-end-line">#+end_src</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -240,8 +242,8 @@ aren’t being referenced accidentally.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ rm -f hello.nix bootstrap.nix
-</pre>
+<pre class="src src-sh"><code>$ rm -f hello.nix bootstrap.nix
+</code></pre>
 </div>
 
 <p>
@@ -249,11 +251,11 @@ Finally, we can build our <i>Hello World</i> expression!
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$ nix-build
+<pre class="src src-sh"><code>$ nix-build
 /nix/store/&#8230;-hello-2.10
 $ ./result/bin/hello
 Hello World!
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -264,7 +266,7 @@ sources, creating a new derivation, adding other dependencies, or hack something
 else up. I recommend reading through <a href="https://nixos.org/nixos/nix-pills/">the Nix Pills series</a> for learning Nix and
 <a href="http://orgmode.org/guide/">the Org Mode Guide</a> for learning Org.
 </p>
-</div>
+<div class="taglist"></div></div>
 <div id="postamble" class="status"></div>
 </body>
 </html>
