@@ -9,6 +9,10 @@
       <changefreq>monthly</changefreq>
    </url>
    <url>
+      <loc>https://matthewbauer.us/gametime-player/about.html</loc>
+      <changefreq>monthly</changefreq>
+   </url>
+   <url>
       <loc>https://matthewbauer.us/blog/</loc>
       <changefreq>weekly</changefreq>
    </url>
